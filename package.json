@@ -1,0 +1,23 @@
+{
+	"name": "baselabs-challenge",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"start": "NODE_DEBUG='challenge-app' node ./bin/www",
+		"clean": "rimraf public/javascripts",
+		"build:js": "pnpm clean && rollup -c"
+	},
+	"dependencies": {
+		"cookie-parser": "~1.4.4",
+		"express": "~4.16.1",
+		"jquery": "^4.0.0",
+		"morgan": "~1.9.1",
+		"rollup": "^4.57.1",
+		"underscore": "^1.13.7"
+	},
+	"devDependencies": {
+		"rimraf": "^6.1.3",
+		"rollup-plugin-copy": "^3.5.0"
+	}
+}
