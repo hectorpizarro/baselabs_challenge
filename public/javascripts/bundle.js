@@ -3987,8 +3987,7 @@
     	submitForm: function (username, password) {
     		const result = LoginSchema.safeParse({ username, password });
     		if (result.success) {
-    			console.log("Safe parsed data:", result.data);
-    			return { sessionId: "MOCKSESSIONID" };
+    			return true;
     		}
 
     		let errorUsername = "";
@@ -4014,7 +4013,7 @@
     			form: errorForm,
     		});
 
-    		return null;
+    		return false;
     	},
     });
 
@@ -4092,6 +4091,37 @@
     	},
     });
 
+    const DashboardPageView = BaseView.extend({
+    	el: "<div>foo bar dashboard</div>",
+    });
+
+    const SessionModel = Backbone.Model.extend({
+    	url: "/api/session",
+    	defaults: {
+    		username: "",
+    		password: "",
+    		sessionId: null,
+    		fullname: "",
+    	},
+
+    	parse: function (response) {
+    		return {
+    			sessionId: response.sessionId,
+    			fullname: response.fullname,
+    		};
+    	},
+    });
+
+    const setSessionHeader = (sessionId) => {
+    	$.ajaxSetup({
+    		beforeSend: (xhr) => {
+    			if (sessionId) {
+    				xhr.setRequestHeader("Authorization", `Bearer ${sessionId}`);
+    			}
+    		},
+    	});
+    };
+
     const LoginPageView = BaseView.extend({
     	el: "#loginContent",
 
@@ -4135,11 +4165,29 @@
 
     		const username = this.$("[data-field='username']").val();
     		const password = this.$("[data-field='password']").val();
-    		const sessionId = this.model.submitForm(username, password);
-    		if (sessionId) {
-    			console.log("change route with sessionId");
+    		if (!this.model.submitForm(username, password)) {
     			return;
     		}
+    		const sessionModel = new SessionModel();
+    		sessionModel.save(
+    			{ username, password },
+    			{
+    				success: function (model, _) {
+    					const sessionId = model.get("sessionId");
+    					const fullname = model.get("fullname");
+    					sessionStorage.setItem("sessionId", sessionId);
+    					sessionStorage.setItem("fullname", fullname);
+
+    					setSessionHeader(sessionId);
+
+    					Backbone.history.navigate("dashboard");
+    				},
+    				error: function (_, xhr) {
+    					const errorData = xhr.responseJSON;
+    					this.setGlobalError(errorData.message || "Invalid login");
+    				},
+    			},
+    		);
     	},
 
     	onClose: function () {
@@ -4150,7 +4198,7 @@
     const AppRouter = Backbone.Router.extend({
     	routes: {
     		"": "showLogin",
-    		// dashboard: "showDashboard",
+    		dashboard: "showDashboard",
     	},
 
     	showLogin: function () {
@@ -4159,10 +4207,10 @@
     		this.swapView(view);
     	},
 
-    	// showDashboard: function () {
-    	// 	const view = new DashboardPageView();
-    	// 	this.swapView(view);
-    	// },
+    	showDashboard: function () {
+    		const view = new DashboardPageView();
+    		this.swapView(view);
+    	},
 
     	// The helper function that prevents memory leaks
     	swapView: function (newView) {
@@ -4176,6 +4224,11 @@
     });
 
     $(() => {
+    	const sessionId = sessionStorage.getItem("sessionId");
+    	if (sessionId) {
+    		setSessionHeader(sessionId);
+    	}
+
     	// 1. Setup the router
     	window.app = {
     		router: new AppRouter(),

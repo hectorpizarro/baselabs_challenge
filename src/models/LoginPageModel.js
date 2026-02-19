@@ -17,8 +17,7 @@ const LoginPageModel = Backbone.Model.extend({
 	submitForm: function (username, password) {
 		const result = LoginSchema.safeParse({ username, password });
 		if (result.success) {
-			console.log("Safe parsed data:", result.data);
-			return { sessionId: "MOCKSESSIONID" };
+			return true;
 		}
 
 		let errorUsername = "";
@@ -44,7 +43,7 @@ const LoginPageModel = Backbone.Model.extend({
 			form: errorForm,
 		});
 
-		return null;
+		return false;
 	},
 });
 

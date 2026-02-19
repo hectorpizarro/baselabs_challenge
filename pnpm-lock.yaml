@@ -15,8 +15,8 @@ importers:
         specifier: ~4.16.1
         version: 4.16.4
       jquery:
-        specifier: ^4.0.0
-        version: 4.0.0
+        specifier: ^3.7.1
+        version: 3.7.1
       morgan:
         specifier: ~1.9.1
         version: 1.9.1
@@ -450,8 +450,8 @@ packages:
     resolution: {integrity: sha512-Xnpx182SBMrr/aBik8y+GuR4U1L9FqMSojwDQwPMmxyC6bvEqly9UBCxhauBF5vNh2gwWJNX6oDV7O+OM4z34g==}
     engines: {node: '>=0.10.0'}
 
-  jquery@4.0.0:
-    resolution: {integrity: sha512-TXCHVR3Lb6TZdtw1l3RTLf8RBWVGexdxL6AC8/e0xZKEpBflBsjh9/8LXw+dkNFuOyW9B7iB3O1sP7hS0Kiacg==}
+  jquery@3.7.1:
+    resolution: {integrity: sha512-m4avr8yL8kmFN8psrbFFFmB/If14iN5o9nw/NgnnM+kybDJpRsAynV2BsfpTYrTRysYUdADVD7CkUUizgkpLfg==}
 
   jsonfile@4.0.0:
     resolution: {integrity: sha512-m6F1R3z8jjlf2imQHS2Qez5sjKWQzbuuhuJ/FKYFRZvPE3PuHcSMVZzfsLhGVOkfd20obL5SWEBew5ShlquNxg==}
@@ -1039,7 +1039,7 @@ snapshots:
 
   is-plain-object@3.0.1: {}
 
-  jquery@4.0.0: {}
+  jquery@3.7.1: {}
 
   jsonfile@4.0.0:
     optionalDependencies:

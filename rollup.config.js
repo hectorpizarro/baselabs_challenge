@@ -21,7 +21,7 @@ export default {
 				// },
 				{
 					src: [
-						"node_modules/jquery/dist/jquery.slim.js",
+						"node_modules/jquery/dist/jquery.min.js",
 						"node_modules/underscore/underscore-umd-min.js",
 						"backbone/backbone-min.js",
 					],
