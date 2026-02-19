@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import cookieParser from "cookie-parser";
 import express from "express";
 import logger from "morgan";
+import apiRouter from "./routes/api.js";
 import indexRouter from "./routes/index.js";
 import usersRouter from "./routes/users.js";
 
@@ -19,5 +20,6 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", indexRouter);
 app.use("/users", usersRouter);
+app.use("/api", apiRouter);
 
 export default app;

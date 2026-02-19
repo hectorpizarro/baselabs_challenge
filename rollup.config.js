@@ -1,3 +1,4 @@
+import { nodeResolve } from "@rollup/plugin-node-resolve";
 import copy from "rollup-plugin-copy";
 
 export default {
@@ -5,9 +6,12 @@ export default {
 	output: {
 		file: "public/javascripts/bundle.js",
 		format: "iife",
-		name: "challenge",
+		globals: {
+			zod: "Z", // This tells the bundler: zod = window.Z
+		},
 	},
 	plugins: [
+		nodeResolve(),
 		copy({
 			targets: [
 				{
@@ -25,31 +29,5 @@ export default {
 				},
 			],
 		}),
-
-		// html({
-		// 	template: "src/template.html",
-		// 	dest: "public",
-		// 	filename: "index.html",
-		// 		externals: [
-		// 			{
-		// 				type: "js",
-		// 				file: "node_modules/jquery/dist/jquery.slim.js",
-		// 				pos: "before",
-		// 				timestamp: true,
-		// 			},
-		// 			{
-		// 				type: "js",
-		// 				file: "node_modules/underscore/underscore-umd-min.js",
-		// 				pos: "before",
-		// 				timestamp: true,
-		// 			},
-		// 			{
-		// 				type: "js",
-		// 				file: "backbone/backbone-min.js",
-		// 				pos: "before",
-		// 				timestamp: true,
-		// 			},
-		// 		],
-		// }),
 	],
 };

@@ -6,18 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Base Labs Challenge</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
-  <script type="text/javascript" src="/javascripts/bundle.js"></script>
 </head>
 <body>
   <h1>Base Labs Challenge</h1>
-  <form class="">
+  <form id="formLogin">
     <fieldset>
-    <label id="label__username">Username (enter )</label>
+    <label id="label__username">Username</label>
     <input type="text" aria-labelledby="label__username" name="username" id="username" maxlength="250" required />
     <label id="label__password">Password</label>
     <input type="password" aria-labelledby="label__password" name="password" id="password" maxlength="10" required />
     </fieldset>
-    <button type="submit">Submit</button>
+    <button type="reset" id="formReset">Reset</button>
+    <button type="submit" id="formSubmit">Submit</button>
   </form>
 
     <div id="counter-app">
@@ -28,8 +28,15 @@
         <button id="reset-btn">Reset</button>
     </div>
 
+
+    <hr />
+
+  <main id="mainAppContainer">
+  </main>
+
   <script type="text/javascript" src="/javascripts/jquery.slim.js" defer></script>
   <script type="text/javascript" src="/javascripts/underscore-umd-min.js" defer></script>
-  <script type="text/javascript" src="/javascripts/backbone-min.js" defer onload="challenge()"></script>
+  <script type="text/javascript" src="/javascripts/backbone-min.js" defer></script>
+  <script type="text/javascript" src="/javascripts/bundle.js" defer></script>
 </body>
 </html>
