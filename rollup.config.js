@@ -5,6 +5,7 @@ export default {
 	output: {
 		file: "public/javascripts/bundle.js",
 		format: "iife",
+		name: "challenge",
 	},
 	plugins: [
 		copy({

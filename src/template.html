@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Base Labs Challenge</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
+  <script type="text/javascript" src="/javascripts/bundle.js"></script>
 </head>
 <body>
   <h1>Base Labs Challenge</h1>
@@ -18,9 +19,17 @@
     </fieldset>
     <button type="submit">Submit</button>
   </form>
+
+    <div id="counter-app">
+        <h2>Counter App</h2>
+        <p>Count: <span id="count-display">0</span></p>
+        <button id="increment-btn">Increment</button>
+        <button id="decrement-btn">Decrement</button>
+        <button id="reset-btn">Reset</button>
+    </div>
+
   <script type="text/javascript" src="/javascripts/jquery.slim.js" defer></script>
   <script type="text/javascript" src="/javascripts/underscore-umd-min.js" defer></script>
-  <script type="text/javascript" src="/javascripts/backbone-min.js" defer></script>
-  <script type="text/javascript" src="/javascripts/bundle.js" defer></script>
+  <script type="text/javascript" src="/javascripts/backbone-min.js" defer onload="challenge()"></script>
 </body>
 </html>

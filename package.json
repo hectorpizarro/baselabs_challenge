@@ -4,7 +4,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"start": "NODE_DEBUG='challenge-app' node ./bin/www",
+		"start": "NODE_DEBUG='challenge-app' pnpm build:js && node ./bin/www",
 		"clean": "rimraf public/javascripts",
 		"build:js": "pnpm clean && rollup -c"
 	},

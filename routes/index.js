@@ -7,4 +7,4 @@ router.get("/", (_, res, __) => {
 	res.render("index");
 });
 
-module.exports = router;
+export default router;

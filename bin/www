@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 
-// ('');
 import http from "node:http";
 import { debuglog } from "node:util";
-import app from "../app";
+import app from "../app.js";
 
 /**
  * Get port from environment and store in Express.
