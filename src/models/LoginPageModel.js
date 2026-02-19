@@ -1,25 +1,50 @@
 import * as Z from "zod";
 
 const LoginPageModel = Backbone.Model.extend({
+	//Fields error messages
 	defaults: {
-		errorUsername: "",
-		errorPassword: "",
-		sessionId: "",
+		username: "",
+		password: "",
+		form: "",
 	},
 	resetForm: function () {
 		this.set({
-			errorUsername: "",
-			errorPassword: "",
-			sessionId: "",
+			username: "",
+			password: "",
+			form: "",
 		});
 	},
-	submitForm: (username, password) => {
+	submitForm: function (username, password) {
 		const result = LoginSchema.safeParse({ username, password });
 		if (result.success) {
 			console.log("Safe parsed data:", result.data);
-		} else {
-			console.error("Validation error:", result.error);
+			return { sessionId: "MOCKSESSIONID" };
 		}
+
+		let errorUsername = "";
+		let errorPassword = "";
+		let errorForm = "";
+		result.error.issues.forEach(({ message, path }) => {
+			const id = path?.[0];
+			switch (id) {
+				case "username":
+					errorUsername = message;
+					break;
+				case "password":
+					errorPassword = message;
+					break;
+				default:
+					errorForm = message;
+					break;
+			}
+		});
+		this.set({
+			username: errorUsername,
+			password: errorPassword,
+			form: errorForm,
+		});
+
+		return null;
 	},
 });
 

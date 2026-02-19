@@ -14,11 +14,11 @@ export default {
 		nodeResolve(),
 		copy({
 			targets: [
-				{
-					src: "src/template.html",
-					dest: "public",
-					rename: "index.html",
-				},
+				// {
+				// 	src: "src/template.html",
+				// 	dest: "public",
+				// 	rename: "index.html",
+				// },
 				{
 					src: [
 						"node_modules/jquery/dist/jquery.slim.js",

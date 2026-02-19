@@ -4,9 +4,10 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"start": "NODE_DEBUG='challenge-app' pnpm build:js && node ./bin/www",
+		"start": "",
 		"clean": "rimraf public/javascripts",
-		"build:js": "pnpm clean && rollup -c"
+		"server": "NODE_DEBUG='challenge-app' node ./bin/www",
+		"build:js": "pnpm clean && rollup -c -w"
 	},
 	"dependencies": {
 		"cookie-parser": "~1.4.4",

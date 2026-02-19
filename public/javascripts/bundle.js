@@ -3970,26 +3970,51 @@
         return _superRefine(fn);
     }
 
-    const SessionModel = Backbone.Model.extend({
+    const LoginPageModel = Backbone.Model.extend({
+    	//Fields error messages
     	defaults: {
-    		errorUsername: "",
-    		errorPassword: "",
-    		sessionId: "",
+    		username: "",
+    		password: "",
+    		form: "",
     	},
     	resetForm: function () {
     		this.set({
-    			errorUsername: "",
-    			errorPassword: "",
-    			sessionId: "",
+    			username: "",
+    			password: "",
+    			form: "",
     		});
     	},
-    	submitForm: (username, password) => {
+    	submitForm: function (username, password) {
     		const result = LoginSchema.safeParse({ username, password });
     		if (result.success) {
     			console.log("Safe parsed data:", result.data);
-    		} else {
-    			console.error("Validation error:", result.error);
+    			return { sessionId: "MOCKSESSIONID" };
     		}
+
+    		let errorUsername = "";
+    		let errorPassword = "";
+    		let errorForm = "";
+    		result.error.issues.forEach(({ message, path }) => {
+    			const id = path?.[0];
+    			switch (id) {
+    				case "username":
+    					errorUsername = message;
+    					break;
+    				case "password":
+    					errorPassword = message;
+    					break;
+    				default:
+    					errorForm = message;
+    					break;
+    			}
+    		});
+    		this.set({
+    			username: errorUsername,
+    			password: errorPassword,
+    			form: errorForm,
+    		});
+
+    		return null;
     	},
     });
 
@@ -3999,6 +4024,7 @@
     });
 
     const BaseView = Backbone.View.extend({
+    	// clean up function to execute when view is about to be removed.
     	close: function () {
     		this.remove();
     		this.unbind();
@@ -4006,10 +4032,68 @@
     			this.onClose();
     		}
     	},
+
+    	// Mark field label, input and error with error
+    	setFieldError: function (fieldId, errorMessage) {
+    		this.$(`[data-label='${fieldId}']`).addClass("text-red-500");
+    		this.$(`[data-field='${fieldId}']`)
+    			.removeClass("border-stone-400")
+    			.addClass("text-red-500 border-red-500")
+    			.attr("aria-invalid", "true");
+    		this.$(`[data-error='${fieldId}']`)
+    			.text(errorMessage)
+    			.removeClass("hidden")
+    			.attr("aria-hidden", "false");
+    	},
+
+    	setGlobalError: function (errorMessage) {
+    		this.$("[data-error='form-error']")
+    			.text(errorMessage)
+    			.removeClass("hidden")
+    			.attr("aria-hidden", "false");
+    	},
+
+    	//TODO DRY
+    	clearFieldError: function (event) {
+    		const fieldId = event.currentTarget.id;
+
+    		this.$(`[data-label='${fieldId}']`).removeClass("text-red-500");
+    		this.$(`[data-field='${fieldId}']`)
+    			.removeClass("text-red-500 border-red-500")
+    			.addClass("border-stone-400")
+    			.attr("aria-invalid", "false");
+    		this.$(`[data-error='${fieldId}']`)
+    			.addClass("hidden")
+    			.empty()
+    			.attr("aria-hidden", "true");
+    	},
+
+    	// Generic form reset function
+    	clearForm: function () {
+    		const $form = this.$("form");
+
+    		if ($form.length !== 1) {
+    			return;
+    		}
+
+    		$form[0].reset();
+
+    		this.$("[data-label]").removeClass("text-red-500");
+
+    		this.$("[data-field]")
+    			.removeClass("text-red-500 border-red-500")
+    			.addClass("border-stone-400")
+    			.attr("aria-invalid", "false");
+
+    		this.$("[data-error]")
+    			.addClass("hidden")
+    			.empty()
+    			.attr("aria-hidden", "true");
+    	},
     });
 
     const LoginPageView = BaseView.extend({
-    	el: "#formLogin",
+    	el: "#loginContent",
 
     	initialize: function (model) {
     		this.model = model;
@@ -4017,18 +4101,45 @@
     	},
 
     	events: {
-    		"click #formReset": "handleReset",
-    		"click #formSubmit": "handleSubmit",
+    		"input input": "clearFieldError",
+    		"click [data-reset='form__reset']": "handleReset",
+    		submit: "handleSubmit",
     	},
 
     	handleReset: function () {
     		this.model.resetForm();
     	},
 
-    	handleSubmit: function () {
-    		const username = this.$("#username").val();
-    		const password = this.$("#password").val();
-    		this.model.submitForm(username, password);
+    	render: function () {
+    		this.clearForm();
+
+    		const errorUsername = this.model.get("username");
+    		const errorPassword = this.model.get("password");
+    		const errorForm = this.model.get("form");
+
+    		if (errorUsername) {
+    			this.setFieldError("username", errorUsername);
+    		}
+    		if (errorPassword) {
+    			this.setFieldError("password", errorPassword);
+    		}
+    		if (errorForm) {
+    			this.setGlobalError(errorForm);
+    		}
+
+    		return this;
+    	},
+
+    	handleSubmit: function (event) {
+    		event.preventDefault();
+
+    		const username = this.$("[data-field='username']").val();
+    		const password = this.$("[data-field='password']").val();
+    		const sessionId = this.model.submitForm(username, password);
+    		if (sessionId) {
+    			console.log("change route with sessionId");
+    			return;
+    		}
     	},
 
     	onClose: function () {
@@ -4043,7 +4154,7 @@
     	},
 
     	showLogin: function () {
-    		const sessionModel = new SessionModel();
+    		const sessionModel = new LoginPageModel();
     		const view = new LoginPageView(sessionModel);
     		this.swapView(view);
     	},
@@ -4064,13 +4175,10 @@
     	},
     });
 
-    console.log("Backbone is ready", Backbone);
-
     $(() => {
     	// 1. Setup the router
     	window.app = {
     		router: new AppRouter(),
-    		models: {},
     	};
 
     	Backbone.history.start({ root: "/" });

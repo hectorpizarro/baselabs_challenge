@@ -1,4 +1,4 @@
-import { SessionModel } from "./models/SessionModel.js";
+import { LoginPageModel } from "./models/LoginPageModel.js";
 import { LoginPageView } from "./views/LoginPageView.js";
 
 const AppRouter = Backbone.Router.extend({
@@ -8,7 +8,7 @@ const AppRouter = Backbone.Router.extend({
 	},
 
 	showLogin: function () {
-		const sessionModel = new SessionModel();
+		const sessionModel = new LoginPageModel();
 		const view = new LoginPageView(sessionModel);
 		this.swapView(view);
 	},

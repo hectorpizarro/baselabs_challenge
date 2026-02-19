@@ -3,40 +3,67 @@
 
 <head>
   <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Base Labs Challenge</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
-  <h1>Base Labs Challenge</h1>
-  <form id="formLogin">
-    <fieldset>
-    <label id="label__username">Username</label>
-    <input type="text" aria-labelledby="label__username" name="username" id="username" maxlength="250" required />
-    <label id="label__password">Password</label>
-    <input type="password" aria-labelledby="label__password" name="password" id="password" maxlength="10" required />
-    </fieldset>
-    <button type="reset" id="formReset">Reset</button>
-    <button type="submit" id="formSubmit">Submit</button>
-  </form>
 
-    <div id="counter-app">
-        <h2>Counter App</h2>
-        <p>Count: <span id="count-display">0</span></p>
-        <button id="increment-btn">Increment</button>
-        <button id="decrement-btn">Decrement</button>
-        <button id="reset-btn">Reset</button>
-    </div>
+<body class="m-2">
+  <h1 class="text-2xl font-bold">Base Labs Challenge</h1>
 
+  <!-- Login page template -->
+  <div id="loginContent">
+    <form class="text-base max-w-4xl mx-auto mt-4">
+      <fieldset class="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-4 border-2 rounded-lg border-stone-300 mt-4 p-2">
+        <legend class="mx-2 px-2">Enter any username and password</legend>
 
-    <hr />
+        <label id="field-label__username" for="field-input__username" data-label="username">Username</label>
 
+        <div class="flex flex-col">
+          <input type="text" class="border-2 border-stone-400 rounded-lg px-2 py-1"
+            aria-labelledby="field-label__username" name="field-input__username" id="field-input__username"
+            maxlength="250" required data-field="username" />
+          <span class="text-sm text-red-500 pl-2 hidden" data-error="username" role="alert" aria-live="polite"
+            aria-hidden="true"></span>
+        </div>
+
+        <label id="field-label__password" for="field-input__password" data-label="password">Password</label>
+
+        <div class="flex flex-col">
+          <input type="password" class="border-2 border-stone-400 rounded-lg px-2 py-1"
+            aria-labelledby="field-label__password" name="field-input__password" id="field-input__password"
+            maxlength="10" required data-field="password" />
+          <span class="text-sm text-red-500" data-error="password" role="alert" aria-live="polite"
+            aria-hidden="true"></span>
+        </div>
+
+      </fieldset>
+
+      <div class="flex flex-col sm:flex-row gap-4 mt-4">
+        <button type="reset" data-reset="form__reset"
+          class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-white text-stone-600 hover:border-stone-900 hover:text-stone-900 hover:underline cursor-pointer">Reset</button>
+        <button type="submit"
+          class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer">Submit</button>
+      </div>
+
+      <p class="text-sm text-red-500 my-2" data-error="form-error" role="alert" aria-live="polite" data-error="form"
+        aria-hidden="true">
+      </p>
+
+    </form>
+  </div>
+
+  <!-- App container -->
   <main id="mainAppContainer">
   </main>
 
+
+  <!-- Scripts execute after HTML is rendered. Order is critical -->
   <script type="text/javascript" src="/javascripts/jquery.slim.js" defer></script>
   <script type="text/javascript" src="/javascripts/underscore-umd-min.js" defer></script>
   <script type="text/javascript" src="/javascripts/backbone-min.js" defer></script>
   <script type="text/javascript" src="/javascripts/bundle.js" defer></script>
 </body>
+
 </html>
