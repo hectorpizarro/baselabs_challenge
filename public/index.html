@@ -10,12 +10,29 @@
 </head>
 
 <body class="m-2">
-  <h1 class="text-2xl font-bold">Base Labs Challenge</h1>
+
+  <!-- Header container -->
+  <header id="headerContainer">
+    <div class="flex justify-between">
+      <h1 class="text-2xl font-bold">Base Labs Challenge</h1>
+      <button type="button" data-logout="logout"
+        class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-white text-stone-600 hover:border-stone-900 hover:text-stone-900 hover:underline cursor-pointer hidden">Logout</button>
+    </div>
+    <div class="fixed top-5 right-[-100%] z-50 flex flex-col gap-3 transition-all duration-500 ease-out"
+      data-toast="toast">
+      <output class="w-fit rounded-lg shadow-xl ring-1 ring-black/5">
+        <button type="button"
+          class='inline-flex items-center gap-3 pl-5 pr-20 py-3 rounded-lg text-white bg-red-600 cursor-pointer'
+          data-errorButton="errorButton">
+          <p class="font-medium">FOO BAR asdfa sdfa sdafsd afs d fasdfasdfa</p>
+        </button>
+      </output>
+    </div>
+  </header>
 
   <!-- App container -->
   <main id="mainAppContainer" class="text-base">
   </main>
-
 
   <!-- Scripts execute after HTML is rendered. Order is critical -->
   <script type="text/javascript" src="/javascripts/jquery.min.js" defer></script>

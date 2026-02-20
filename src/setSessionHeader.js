@@ -1,3 +1,5 @@
+import { headerEvent } from "./events/headerEvent.js";
+
 const setSessionHeader = (sessionId) => {
 	$.ajaxSetup({
 		beforeSend: (xhr) => {
@@ -6,6 +8,8 @@ const setSessionHeader = (sessionId) => {
 			}
 		},
 	});
+
+	headerEvent.trigger("login");
 };
 
 export { setSessionHeader };

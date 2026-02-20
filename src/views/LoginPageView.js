@@ -1,8 +1,9 @@
 import _ from "underscore";
-import { BaseView } from "../BaseView.js";
+import { headerEvent } from "../events/headerEvent.js";
 import { SessionModel } from "../models/SessionModel.js";
 import { setSessionHeader } from "../setSessionHeader.js";
 import templateHtml from "../templates/login.html";
+import { BaseView } from "./BaseView.js";
 
 const compiled = _.template(templateHtml);
 
@@ -40,7 +41,7 @@ const LoginPageView = BaseView.extend({
 			this.setFieldError("password", errorPassword);
 		}
 		if (errorForm) {
-			this.setGlobalError(errorForm);
+			headerEvent.trigger("error", { message: errorForm });
 		}
 
 		return this;
@@ -71,7 +72,9 @@ const LoginPageView = BaseView.extend({
 				},
 				error: function (_, xhr) {
 					const errorData = xhr.responseJSON;
-					this.setGlobalError(errorData.message || "Invalid login");
+					headerEvent.trigger("error", {
+						message: errorData.message || "Invalid login",
+					});
 				},
 			},
 		);
