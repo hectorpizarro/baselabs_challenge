@@ -10,9 +10,10 @@
         <p>You have purchased <%= totalCorns %> corn<%= totalCorns===1 ? '' : 's' %>.</p>
         <div class="flex gap-2 mt-4 items-center">
             <button type="button"
-                class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer">Buy
+                class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer"
+                data-button="purchaseButton">Buy
                 1 corn</button>
-            <span class="text-sm">(Wait X seconds to buy another one!)</span>
+            <span class="text-sm">(Wait <%= lastTimestamp %> seconds to buy another one!)</span>
 
         </div>
     </div>

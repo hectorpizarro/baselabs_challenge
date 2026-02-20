@@ -1,25 +1,27 @@
 import { ERRORS } from "../services/constants.js";
 import cornService from "../services/cornService.js";
 
-const getTotalCorns = (req, res) => {
-	const { sessionId } = req.params;
-	const total = cornService.getCornPurchaseTotal(sessionId);
+const getTotalCorns = (request, response) => {
+	const { sessionId } = request;
+	const { totalCorns, lastTimestamp } =
+		cornService.getCornPurchaseTotal(sessionId);
 
-	res.status(200).json({ total });
+	response.status(200).json({ totalCorns, lastTimestamp });
 };
 
-const purchaseCorn = (req, res) => {
-	const { sessionId } = req.params;
+const purchaseCorn = (request, response) => {
+	const { sessionId } = request;
 
 	try {
-		const total = cornService.putCornPurchase(sessionId);
-		res.status(200).json({ total });
+		const { totalCorns, lastTimestamp } =
+			cornService.putCornPurchase(sessionId);
+		response.status(200).json({ totalCorns, lastTimestamp });
 	} catch (error) {
 		if (ERRORS[error.message]) {
 			const { status, message } = ERRORS[error.message];
-			res.status(status).json({ message });
+			response.status(status).json({ message });
 		} else {
-			res.status(500).json({ message: error.message });
+			response.status(500).json({ message: error.message });
 		}
 	}
 };

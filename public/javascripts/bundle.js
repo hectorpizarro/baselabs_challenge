@@ -2,10 +2,17 @@
 	'use strict';
 
 	const DashboardModel = Backbone.Model.extend({
-		// url: "/api/session",
+		url: "/api/corn",
 		defaults: {
 			fullname: sessionStorage.getItem("fullname"),
-			totalCorns: 0,
+			totalCorns: "-",
+			lastTimestamp: "-",
+		},
+		parse: function (response) {
+			return {
+				totalCorns: response.totalCorns,
+				lastTimestamp: response.lastTimestamp,
+			};
 		},
 	});
 
@@ -6146,7 +6153,7 @@
 		},
 	});
 
-	var templateHtml$1 = "<div class=\"max-w-4xl mx-auto mt-4\">\n    <div class=\"flex justify-between\">\n        <h2 class=\"text-xl font-bold\">Hello <%= fullname %>\n        </h2>\n\n        <button type=\"button\" data-reset=\"form__reset\"\n            class=\"border-1 px-4 py-2 rounded-lg border-stone-600 bg-white text-stone-600 hover:border-stone-900 hover:text-stone-900 hover:underline cursor-pointer\">Logout</button>\n    </div>\n    <div class=\"mt-4\">\n        <p>You have purchased <%= totalCorns %> corn<%= totalCorns===1 ? '' : 's' %>.</p>\n        <div class=\"flex gap-2 mt-4 items-center\">\n            <button type=\"button\"\n                class=\"border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer\">Buy\n                1 corn</button>\n            <span class=\"text-sm\">(Wait X seconds to buy another one!)</span>\n\n        </div>\n    </div>\n</div>";
+	var templateHtml$1 = "<div class=\"max-w-4xl mx-auto mt-4\">\n    <div class=\"flex justify-between\">\n        <h2 class=\"text-xl font-bold\">Hello <%= fullname %>\n        </h2>\n\n        <button type=\"button\" data-reset=\"form__reset\"\n            class=\"border-1 px-4 py-2 rounded-lg border-stone-600 bg-white text-stone-600 hover:border-stone-900 hover:text-stone-900 hover:underline cursor-pointer\">Logout</button>\n    </div>\n    <div class=\"mt-4\">\n        <p>You have purchased <%= totalCorns %> corn<%= totalCorns===1 ? '' : 's' %>.</p>\n        <div class=\"flex gap-2 mt-4 items-center\">\n            <button type=\"button\"\n                class=\"border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer\"\n                data-button=\"purchaseButton\">Buy\n                1 corn</button>\n            <span class=\"text-sm\">(Wait <%= lastTimestamp %> seconds to buy another one!)</span>\n\n        </div>\n    </div>\n</div>";
 
 	const compiled$1 = _.template(templateHtml$1);
 
@@ -6154,12 +6161,38 @@
 		initialize: function (model) {
 			this.model = model;
 			this.listenTo(this.model, "change", this.render);
+			this.model.fetch({
+				error: () => {
+					console.log("ERROR");
+				},
+			});
+		},
+
+		events: {
+			"click [data-button='purchaseButton']": "handlePurchase",
+		},
+
+		handlePurchase: function () {
+			this.model.save(
+				{},
+				{
+					context: this,
+					success: function (model, _) {
+						console.log("SUCCESS", model);
+					},
+					error: function (_, xhr) {
+						const errorData = xhr.responseJSON;
+						this.setGlobalError(errorData.message);
+					},
+				},
+			);
 		},
 
 		render: function () {
 			const html = compiled$1({
 				fullname: this.model.get("fullname") || "User",
 				totalCorns: this.model.get("totalCorns"),
+				lastTimestamp: this.model.get("lastTimestamp"),
 			});
 
 			this.$el.html(html);
@@ -6251,6 +6284,7 @@
 			sessionModel.save(
 				{ username, password },
 				{
+					context: this,
 					success: function (model, _) {
 						const sessionId = model.get("sessionId");
 						const fullname = model.get("fullname");

@@ -58,6 +58,7 @@ const LoginPageView = BaseView.extend({
 		sessionModel.save(
 			{ username, password },
 			{
+				context: this,
 				success: function (model, _) {
 					const sessionId = model.get("sessionId");
 					const fullname = model.get("fullname");

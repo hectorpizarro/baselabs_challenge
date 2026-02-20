@@ -1,13 +1,17 @@
 import express from "express";
 import cornController from "../controllers/cornController.js";
 import sessionController from "../controllers/sessionController.js";
+import { authenticate } from "../middleware/auth.js";
 
 const router = express.Router();
 
+// Public routes
 router.post("/session", sessionController.createSession);
 
-router.get("/corn/:sessionId", cornController.getTotalCorns);
+// Authenticated routes
 
-router.put("/corn/:sessionId", cornController.purchaseCorn);
+router.get("/corn", authenticate, cornController.getTotalCorns);
+
+router.post("/corn", authenticate, cornController.purchaseCorn);
 
 export default router;
