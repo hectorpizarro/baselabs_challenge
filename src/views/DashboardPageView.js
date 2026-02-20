@@ -6,6 +6,8 @@ import { BaseView } from "./BaseView.js";
 const compiled = _.template(templateHtml);
 
 const DashboardPageView = BaseView.extend({
+	timeLeftTimeoutId: 0,
+
 	initialize: function (model) {
 		this.model = model;
 		this.listenTo(this.model, "change", this.render);
@@ -27,8 +29,9 @@ const DashboardPageView = BaseView.extend({
 			{},
 			{
 				context: this,
-				success: function (model, _) {
-					console.log("SUCCESS", model);
+				success: function () {
+					// Render again to show next purchase warning
+					this.render();
 				},
 				error: function (_, xhr) {
 					const errorData = xhr.responseJSON;
@@ -39,10 +42,20 @@ const DashboardPageView = BaseView.extend({
 	},
 
 	render: function () {
+		const timeLeft = this.model.get("timeLeft");
+		clearInterval(this.timeLeftTimeoutId);
+
+		if (timeLeft > 0) {
+			// update purchase warning time
+			this.timeLeftTimeoutId = setTimeout(() => {
+				this.model.set("timeLeft", timeLeft - 1);
+			}, 1000);
+		}
+
 		const html = compiled({
 			fullname: this.model.get("fullname") || "User",
 			totalCorns: this.model.get("totalCorns"),
-			lastTimestamp: this.model.get("lastTimestamp"),
+			timeLeft,
 		});
 
 		this.$el.html(html);

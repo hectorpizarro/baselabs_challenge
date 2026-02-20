@@ -5,13 +5,13 @@
 		url: "/api/corn",
 		defaults: {
 			fullname: sessionStorage.getItem("fullname"),
-			totalCorns: "-",
-			lastTimestamp: "-",
+			totalCorns: 0,
+			timeLeft: 0,
 		},
 		parse: function (response) {
 			return {
 				totalCorns: response.totalCorns,
-				lastTimestamp: response.lastTimestamp,
+				timeLeft: response.timeLeft,
 			};
 		},
 	});
@@ -4157,18 +4157,18 @@
 
 	var isArrayBuffer = tagTester('ArrayBuffer');
 
-	var isFunction = tagTester('Function');
+	var isFunction$1 = tagTester('Function');
 
 	// Optimize `isFunction` if appropriate. Work around some `typeof` bugs in old
 	// v8, IE 11 (#1621), Safari 8 (#1929), and PhantomJS (#2236).
 	var nodelist = root.document && root.document.childNodes;
 	if (typeof /./ != 'function' && typeof Int8Array != 'object' && typeof nodelist != 'function') {
-	  isFunction = function(obj) {
+	  isFunction$1 = function(obj) {
 	    return typeof obj == 'function' || false;
 	  };
 	}
 
-	var isFunction$1 = isFunction;
+	var isFunction = isFunction$1;
 
 	var hasObjectTag = tagTester('Object');
 
@@ -4183,17 +4183,17 @@
 	    ),
 	    isIE11 = (typeof Map !== 'undefined' && hasObjectTag(new Map));
 
-	var isDataView = tagTester('DataView');
+	var isDataView$1 = tagTester('DataView');
 
 	// In IE 10 - Edge 13, we need a different heuristic
 	// to determine whether an object is a `DataView`.
 	// Also, in cases where the native `DataView` is
 	// overridden we can't rely on the tag itself.
 	function alternateIsDataView(obj) {
-	  return obj != null && isFunction$1(obj.getInt8) && isArrayBuffer(obj.buffer);
+	  return obj != null && isFunction(obj.getInt8) && isArrayBuffer(obj.buffer);
 	}
 
-	var isDataView$1 = (hasDataViewBug ? alternateIsDataView : isDataView);
+	var isDataView = (hasDataViewBug ? alternateIsDataView : isDataView$1);
 
 	// Is a given value an array?
 	// Delegates to ECMA5's native `Array.isArray`.
@@ -4204,19 +4204,19 @@
 	  return obj != null && hasOwnProperty.call(obj, key);
 	}
 
-	var isArguments = tagTester('Arguments');
+	var isArguments$1 = tagTester('Arguments');
 
 	// Define a fallback version of the method in browsers (ahem, IE < 9), where
 	// there isn't any inspectable "Arguments" type.
 	(function() {
-	  if (!isArguments(arguments)) {
-	    isArguments = function(obj) {
+	  if (!isArguments$1(arguments)) {
+	    isArguments$1 = function(obj) {
 	      return has$1(obj, 'callee');
 	    };
 	  }
 	}());
 
-	var isArguments$1 = isArguments;
+	var isArguments = isArguments$1;
 
 	// Is a given object a finite number?
 	function isFinite$1(obj) {
@@ -4259,14 +4259,14 @@
 
 	// Is a given value a typed array?
 	var typedArrayPattern = /\[object ((I|Ui)nt(8|16|32)|Float(32|64)|Uint8Clamped|Big(I|Ui)nt64)Array\]/;
-	function isTypedArray(obj) {
+	function isTypedArray$1(obj) {
 	  // `ArrayBuffer.isView` is the most future-proof, so use it when available.
 	  // Otherwise, fall back on the above regular expression.
-	  return nativeIsView ? (nativeIsView(obj) && !isDataView$1(obj)) :
+	  return nativeIsView ? (nativeIsView(obj) && !isDataView(obj)) :
 	                isBufferLike(obj) && typedArrayPattern.test(toString.call(obj));
 	}
 
-	var isTypedArray$1 = supportsArrayBuffer ? isTypedArray : constant(false);
+	var isTypedArray = supportsArrayBuffer ? isTypedArray$1 : constant(false);
 
 	// Internal helper to obtain the `length` property of an object.
 	var getLength = shallowProperty('length');
@@ -4294,7 +4294,7 @@
 	  keys = emulatedSet(keys);
 	  var nonEnumIdx = nonEnumerableProps.length;
 	  var constructor = obj.constructor;
-	  var proto = (isFunction$1(constructor) && constructor.prototype) || ObjProto;
+	  var proto = (isFunction(constructor) && constructor.prototype) || ObjProto;
 
 	  // Constructor is a special case.
 	  var prop = 'constructor';
@@ -4328,7 +4328,7 @@
 	  // `.length`.
 	  var length = getLength(obj);
 	  if (typeof length == 'number' && (
-	    isArray(obj) || isString(obj) || isArguments$1(obj)
+	    isArray(obj) || isString(obj) || isArguments(obj)
 	  )) return length === 0;
 	  return getLength(keys(obj)) === 0;
 	}
@@ -4406,8 +4406,8 @@
 	  var className = toString.call(a);
 	  if (className !== toString.call(b)) return false;
 	  // Work around a bug in IE 10 - Edge 13.
-	  if (hasDataViewBug && className == '[object Object]' && isDataView$1(a)) {
-	    if (!isDataView$1(b)) return false;
+	  if (hasDataViewBug && className == '[object Object]' && isDataView(a)) {
+	    if (!isDataView(b)) return false;
 	    className = tagDataView;
 	  }
 	  switch (className) {
@@ -4439,7 +4439,7 @@
 	  }
 
 	  var areArrays = className === '[object Array]';
-	  if (!areArrays && isTypedArray$1(a)) {
+	  if (!areArrays && isTypedArray(a)) {
 	      var byteLength = getByteLength(a);
 	      if (byteLength !== getByteLength(b)) return false;
 	      if (a.buffer === b.buffer && a.byteOffset === b.byteOffset) return true;
@@ -4451,8 +4451,8 @@
 	    // Objects with different constructors are not equivalent, but `Object`s or `Array`s
 	    // from different frames are.
 	    var aCtor = a.constructor, bCtor = b.constructor;
-	    if (aCtor !== bCtor && !(isFunction$1(aCtor) && aCtor instanceof aCtor &&
-	                             isFunction$1(bCtor) && bCtor instanceof bCtor)
+	    if (aCtor !== bCtor && !(isFunction(aCtor) && aCtor instanceof aCtor &&
+	                             isFunction(bCtor) && bCtor instanceof bCtor)
 	                        && ('constructor' in a && 'constructor' in b)) {
 	      return false;
 	    }
@@ -4529,12 +4529,12 @@
 	    var keys = allKeys(obj);
 	    if (getLength(keys)) return false;
 	    for (var i = 0; i < length; i++) {
-	      if (!isFunction$1(obj[methods[i]])) return false;
+	      if (!isFunction(obj[methods[i]])) return false;
 	    }
 	    // If we are testing against `WeakMap`, we need to ensure that
 	    // `obj` doesn't have a `forEach` method in order to distinguish
 	    // it from a regular `Map`.
-	    return methods !== weakMapMethods || !isFunction$1(obj[forEachName]);
+	    return methods !== weakMapMethods || !isFunction(obj[forEachName]);
 	  };
 	}
 
@@ -4596,7 +4596,7 @@
 	function functions(obj) {
 	  var names = [];
 	  for (var key in obj) {
-	    if (isFunction$1(obj[key])) names.push(key);
+	    if (isFunction(obj[key])) names.push(key);
 	  }
 	  return names.sort();
 	}
@@ -4766,7 +4766,7 @@
 	// an arbitrary callback, a property matcher, or a property accessor.
 	function baseIteratee(value, context, argCount) {
 	  if (value == null) return identity;
-	  if (isFunction$1(value)) return optimizeCb(value, context, argCount);
+	  if (isFunction(value)) return optimizeCb(value, context, argCount);
 	  if (isObject(value) && !isArray(value)) return matcher(value);
 	  return property(value);
 	}
@@ -4981,7 +4981,7 @@
 	  path = toPath(path);
 	  var length = path.length;
 	  if (!length) {
-	    return isFunction$1(fallback) ? fallback.call(obj) : fallback;
+	    return isFunction(fallback) ? fallback.call(obj) : fallback;
 	  }
 	  for (var i = 0; i < length; i++) {
 	    var prop = obj == null ? void 0 : obj[path[i]];
@@ -4989,7 +4989,7 @@
 	      prop = fallback;
 	      i = length; // Ensure we don't continue iterating.
 	    }
-	    obj = isFunction$1(prop) ? prop.call(obj) : prop;
+	    obj = isFunction(prop) ? prop.call(obj) : prop;
 	  }
 	  return obj;
 	}
@@ -5043,7 +5043,7 @@
 	// Create a function bound to a given object (assigning `this`, and arguments,
 	// optionally).
 	var bind = restArguments(function(func, context, args) {
-	  if (!isFunction$1(func)) throw new TypeError('Bind must be called on a function');
+	  if (!isFunction(func)) throw new TypeError('Bind must be called on a function');
 	  var bound = restArguments(function(callArgs) {
 	    return executeBound(func, bound, context, this, args.concat(callArgs));
 	  });
@@ -5067,7 +5067,7 @@
 	  var idx = output.length;
 	  for (var i = 0, length = getLength(input); i < length; i++) {
 	    var value = input[i];
-	    if (isArrayLike(value) && (isArray(value) || isArguments$1(value))) {
+	    if (isArrayLike(value) && (isArray(value) || isArguments(value))) {
 	      // Flatten current level of array or arguments object.
 	      if (depth > 1) {
 	        flatten$1(value, depth - 1, strict, output);
@@ -5462,7 +5462,7 @@
 	// Invoke a method (with arguments) on every item in a collection.
 	var invoke = restArguments(function(obj, path, args) {
 	  var contextPath, func;
-	  if (isFunction$1(path)) {
+	  if (isFunction(path)) {
 	    func = path;
 	  } else {
 	    path = toPath(path);
@@ -5658,7 +5658,7 @@
 	var pick = restArguments(function(obj, keys) {
 	  var result = {}, iteratee = keys[0];
 	  if (obj == null) return result;
-	  if (isFunction$1(iteratee)) {
+	  if (isFunction(iteratee)) {
 	    if (keys.length > 1) iteratee = optimizeCb(iteratee, keys[1]);
 	    keys = allKeys(obj);
 	  } else {
@@ -5677,7 +5677,7 @@
 	// Return a copy of the object without the disallowed properties.
 	var omit = restArguments(function(obj, keys) {
 	  var iteratee = keys[0], context;
-	  if (isFunction$1(iteratee)) {
+	  if (isFunction(iteratee)) {
 	    iteratee = negate(iteratee);
 	    if (keys.length > 1) context = keys[1];
 	  } else {
@@ -5970,18 +5970,18 @@
 		intersection: intersection,
 		invert: invert,
 		invoke: invoke,
-		isArguments: isArguments$1,
+		isArguments: isArguments,
 		isArray: isArray,
 		isArrayBuffer: isArrayBuffer,
 		isBoolean: isBoolean,
-		isDataView: isDataView$1,
+		isDataView: isDataView,
 		isDate: isDate,
 		isElement: isElement,
 		isEmpty: isEmpty,
 		isEqual: isEqual,
 		isError: isError,
 		isFinite: isFinite$1,
-		isFunction: isFunction$1,
+		isFunction: isFunction,
 		isMap: isMap,
 		isMatch: isMatch,
 		isNaN: isNaN$1,
@@ -5992,7 +5992,7 @@
 		isSet: isSet,
 		isString: isString,
 		isSymbol: isSymbol,
-		isTypedArray: isTypedArray$1,
+		isTypedArray: isTypedArray,
 		isUndefined: isUndefined,
 		isWeakMap: isWeakMap,
 		isWeakSet: isWeakSet,
@@ -6085,9 +6085,9 @@
 	_$1._ = _$1;
 
 	// Global event triggered from all around the app, consumed in the HeaderView
-	const headerEvent$1 = _.extend({}, Backbone.Events);
+	const headerEvent = _.extend({}, Backbone.Events);
 
-	var templateHtml$1 = "<div class=\"max-w-4xl mx-auto mt-4\">\n    <div class=\"flex justify-between\">\n        <h2 class=\"text-xl font-bold\">Hello <%= fullname %>\n        </h2>\n    </div>\n    <div class=\"mt-4\">\n        <p>You have purchased <%= totalCorns %> corn<%= totalCorns===1 ? '' : 's' %>.</p>\n        <div class=\"flex gap-2 mt-4 items-center\">\n            <button type=\"button\"\n                class=\"border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer\"\n                data-button=\"purchaseButton\">Buy\n                1 corn</button>\n            <span class=\"text-sm\">(Wait <%= lastTimestamp %> seconds to buy another one!)</span>\n\n        </div>\n    </div>\n</div>";
+	var templateHtml$1 = "<div class=\"max-w-4xl mx-auto mt-4\">\n    <div class=\"flex justify-between\">\n        <h2 class=\"text-xl font-bold\">Hello <%= fullname %>\n        </h2>\n    </div>\n    <div class=\"mt-4\">\n        <p>You have purchased <%= totalCorns %> corn<%= totalCorns===1 ? '' : 's' %>.</p>\n        <div class=\"flex gap-2 mt-4 items-center\">\n            <button type=\"button\"\n                class=\"border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer\"\n                data-button=\"purchaseButton\">Buy\n                a corn</button>\n            <span class=\"text-sm\">\n                <%= timeLeft ? `(Wait ${timeLeft} seconds to buy another one!)` : \"\" %>\n            </span>\n\n        </div>\n    </div>\n</div>";
 
 	const BaseView = Backbone.View.extend({
 		// clean up function to execute when view is about to be removed.
@@ -6112,11 +6112,8 @@
 				.attr("aria-hidden", "false");
 		},
 
-		//TODO DRY
 		clearFieldError: function (event) {
 			const fieldId = event.currentTarget.id.split("__")[1];
-
-			console.log("fieldId", fieldId);
 
 			this.$(`[data-label='${fieldId}']`).removeClass("text-red-500");
 			this.$(`[data-field='${fieldId}']`)
@@ -6156,12 +6153,14 @@
 	const compiled$1 = _$1.template(templateHtml$1);
 
 	const DashboardPageView = BaseView.extend({
+		timeLeftTimeoutId: 0,
+
 		initialize: function (model) {
 			this.model = model;
 			this.listenTo(this.model, "change", this.render);
 			this.model.fetch({
 				error: () => {
-					headerEvent$1.trigger("error", {
+					headerEvent.trigger("error", {
 						message: "Error loading data, please reload",
 					});
 				},
@@ -6177,22 +6176,33 @@
 				{},
 				{
 					context: this,
-					success: function (model, _) {
-						console.log("SUCCESS", model);
+					success: function () {
+						// Render again to show next purchase warning
+						this.render();
 					},
 					error: function (_, xhr) {
 						const errorData = xhr.responseJSON;
-						headerEvent$1.trigger("error", { message: errorData.message });
+						headerEvent.trigger("error", { message: errorData.message });
 					},
 				},
 			);
 		},
 
 		render: function () {
+			const timeLeft = this.model.get("timeLeft");
+			clearInterval(this.timeLeftTimeoutId);
+
+			if (timeLeft > 0) {
+				// update purchase warning time
+				this.timeLeftTimeoutId = setTimeout(() => {
+					this.model.set("timeLeft", timeLeft - 1);
+				}, 1000);
+			}
+
 			const html = compiled$1({
 				fullname: this.model.get("fullname") || "User",
 				totalCorns: this.model.get("totalCorns"),
-				lastTimestamp: this.model.get("lastTimestamp"),
+				timeLeft,
 			});
 
 			this.$el.html(html);
@@ -6227,7 +6237,7 @@
 			},
 		});
 
-		headerEvent$1.trigger("login");
+		headerEvent.trigger("login");
 	};
 
 	var templateHtml = "<form class=\"max-w-4xl mx-auto mt-4\">\n    <fieldset class=\"grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-4 border-2 rounded-lg border-stone-300 mt-4 p-2\">\n        <legend class=\"mx-2 px-2\">Enter any username and password</legend>\n\n        <label id=\"field-label__username\" for=\"field-input__username\" data-label=\"username\">Username</label>\n\n        <div class=\"flex flex-col\">\n            <input type=\"text\" class=\"border-2 border-stone-400 rounded-lg px-2 py-1\"\n                aria-labelledby=\"field-label__username\" name=\"field-input__username\" id=\"field-input__username\"\n                maxlength=\"250\" required data-field=\"username\" />\n            <span class=\"text-sm text-red-500 pl-2 hidden\" data-error=\"username\" role=\"alert\" aria-live=\"polite\"\n                aria-hidden=\"true\"></span>\n        </div>\n\n        <label id=\"field-label__password\" for=\"field-input__password\" data-label=\"password\">Password</label>\n\n        <div class=\"flex flex-col\">\n            <input type=\"password\" class=\"border-2 border-stone-400 rounded-lg px-2 py-1\"\n                aria-labelledby=\"field-label__password\" name=\"field-input__password\" id=\"field-input__password\"\n                maxlength=\"10\" required data-field=\"password\" />\n            <span class=\"text-sm text-red-500\" data-error=\"password\" role=\"alert\" aria-live=\"polite\"\n                aria-hidden=\"true\"></span>\n        </div>\n\n    </fieldset>\n\n    <div class=\"flex flex-col sm:flex-row gap-4 mt-4\">\n        <button type=\"reset\" data-reset=\"form__reset\"\n            class=\"border-1 px-4 py-2 rounded-lg border-stone-600 bg-white text-stone-600 hover:border-stone-900 hover:text-stone-900 hover:underline cursor-pointer\">Reset</button>\n        <button type=\"submit\"\n            class=\"border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer\">Submit</button>\n    </div>\n</form>";
@@ -6252,9 +6262,7 @@
 
 		render: function () {
 			const html = compiled({});
-
 			this.$el.html(html);
-
 			this.clearForm();
 
 			const errorUsername = this.model.get("username");
@@ -6268,7 +6276,7 @@
 				this.setFieldError("password", errorPassword);
 			}
 			if (errorForm) {
-				headerEvent$1.trigger("error", { message: errorForm });
+				headerEvent.trigger("error", { message: errorForm });
 			}
 
 			return this;
@@ -6280,6 +6288,7 @@
 			const username = this.$("[data-field='username']").val();
 			const password = this.$("[data-field='password']").val();
 			if (!this.model.submitForm(username, password)) {
+				this.render();
 				return;
 			}
 			const sessionModel = new SessionModel();
@@ -6299,7 +6308,7 @@
 					},
 					error: function (_, xhr) {
 						const errorData = xhr.responseJSON;
-						headerEvent$1.trigger("error", {
+						headerEvent.trigger("error", {
 							message: errorData.message || "Invalid login",
 						});
 					},
@@ -6367,8 +6376,9 @@
 		},
 
 		initialize: function () {
-			this.listenTo(headerEvent$1, "error", this.showError);
-			this.listenTo(headerEvent$1, "login", this.render);
+			this.listenTo(headerEvent, "error", this.showError);
+			this.listenTo(headerEvent, "login", this.render);
+			this.render();
 		},
 
 		render: function () {

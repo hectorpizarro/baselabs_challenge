@@ -12,6 +12,6 @@ export const RATE_LIMIT_ERROR = "RATE_LIMIT_ERROR";
 export const ERRORS = {
 	[RATE_LIMIT_ERROR]: {
 		status: 429,
-		message: "Too many purchase requests, please buy 1 corn per minute.",
+		message: "Too many purchase requests, please buy a corn per minute.",
 	},
 };

@@ -21,11 +21,8 @@ const BaseView = Backbone.View.extend({
 			.attr("aria-hidden", "false");
 	},
 
-	//TODO DRY
 	clearFieldError: function (event) {
 		const fieldId = event.currentTarget.id.split("__")[1];
-
-		console.log("fieldId", fieldId);
 
 		this.$(`[data-label='${fieldId}']`).removeClass("text-red-500");
 		this.$(`[data-field='${fieldId}']`)

@@ -2,13 +2,13 @@ const DashboardModel = Backbone.Model.extend({
 	url: "/api/corn",
 	defaults: {
 		fullname: sessionStorage.getItem("fullname"),
-		totalCorns: "-",
-		lastTimestamp: "-",
+		totalCorns: 0,
+		timeLeft: 0,
 	},
 	parse: function (response) {
 		return {
 			totalCorns: response.totalCorns,
-			lastTimestamp: response.lastTimestamp,
+			timeLeft: response.timeLeft,
 		};
 	},
 });

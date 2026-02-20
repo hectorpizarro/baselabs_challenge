@@ -31,7 +31,7 @@ export default {
 					src: [
 						"node_modules/jquery/dist/jquery.min.js",
 						"node_modules/underscore/underscore-umd-min.js",
-						"backbone/backbone-min.js",
+						"backbone-min.js",
 					],
 					dest: "public/javascripts",
 				},

@@ -9,8 +9,10 @@
             <button type="button"
                 class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer"
                 data-button="purchaseButton">Buy
-                1 corn</button>
-            <span class="text-sm">(Wait <%= lastTimestamp %> seconds to buy another one!)</span>
+                a corn</button>
+            <span class="text-sm">
+                <%= timeLeft ? `(Wait ${timeLeft} seconds to buy another one!)` : "" %>
+            </span>
 
         </div>
     </div>

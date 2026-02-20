@@ -11,6 +11,7 @@ const HeaderView = Backbone.View.extend({
 	initialize: function () {
 		this.listenTo(headerEvent, "error", this.showError);
 		this.listenTo(headerEvent, "login", this.render);
+		this.render();
 	},
 
 	render: function () {

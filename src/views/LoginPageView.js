@@ -25,9 +25,7 @@ const LoginPageView = BaseView.extend({
 
 	render: function () {
 		const html = compiled({});
-
 		this.$el.html(html);
-
 		this.clearForm();
 
 		const errorUsername = this.model.get("username");
@@ -53,6 +51,7 @@ const LoginPageView = BaseView.extend({
 		const username = this.$("[data-field='username']").val();
 		const password = this.$("[data-field='password']").val();
 		if (!this.model.submitForm(username, password)) {
+			this.render();
 			return;
 		}
 		const sessionModel = new SessionModel();
