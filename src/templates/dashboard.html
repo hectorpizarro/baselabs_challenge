@@ -1,0 +1,19 @@
+<div class="max-w-4xl mx-auto mt-4">
+    <div class="flex justify-between">
+        <h2 class="text-xl font-bold">Hello <%= fullname %>
+        </h2>
+
+        <button type="button" data-reset="form__reset"
+            class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-white text-stone-600 hover:border-stone-900 hover:text-stone-900 hover:underline cursor-pointer">Logout</button>
+    </div>
+    <div class="mt-4">
+        <p>You have purchased <%= totalCorns %> corn<%= totalCorns===1 ? '' : 's' %>.</p>
+        <div class="flex gap-2 mt-4 items-center">
+            <button type="button"
+                class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer">Buy
+                1 corn</button>
+            <span class="text-sm">(Wait X seconds to buy another one!)</span>
+
+        </div>
+    </div>
+</div>

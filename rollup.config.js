@@ -1,5 +1,6 @@
 import { nodeResolve } from "@rollup/plugin-node-resolve";
 import copy from "rollup-plugin-copy";
+import { string } from "rollup-plugin-string";
 
 export default {
 	input: "src/index.js",
@@ -12,6 +13,13 @@ export default {
 	},
 	plugins: [
 		nodeResolve(),
+		string({
+			// Required to be specified
+			include: "**/*.html",
+
+			// Undefined by default
+			exclude: ["**/index.html"],
+		}),
 		copy({
 			targets: [
 				// {

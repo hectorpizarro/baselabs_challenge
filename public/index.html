@@ -12,54 +12,8 @@
 <body class="m-2">
   <h1 class="text-2xl font-bold">Base Labs Challenge</h1>
 
-  <!-- Login page template -->
-  <div id="loginContent">
-    <form class="text-base max-w-4xl mx-auto mt-4">
-      <fieldset class="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-4 border-2 rounded-lg border-stone-300 mt-4 p-2">
-        <legend class="mx-2 px-2">Enter any username and password</legend>
-
-        <label id="field-label__username" for="field-input__username" data-label="username">Username</label>
-
-        <div class="flex flex-col">
-          <input type="text" class="border-2 border-stone-400 rounded-lg px-2 py-1"
-            aria-labelledby="field-label__username" name="field-input__username" id="field-input__username"
-            maxlength="250" required data-field="username" />
-          <span class="text-sm text-red-500 pl-2 hidden" data-error="username" role="alert" aria-live="polite"
-            aria-hidden="true"></span>
-        </div>
-
-        <label id="field-label__password" for="field-input__password" data-label="password">Password</label>
-
-        <div class="flex flex-col">
-          <input type="password" class="border-2 border-stone-400 rounded-lg px-2 py-1"
-            aria-labelledby="field-label__password" name="field-input__password" id="field-input__password"
-            maxlength="10" required data-field="password" />
-          <span class="text-sm text-red-500" data-error="password" role="alert" aria-live="polite"
-            aria-hidden="true"></span>
-        </div>
-
-      </fieldset>
-
-      <div class="flex flex-col sm:flex-row gap-4 mt-4">
-        <button type="reset" data-reset="form__reset"
-          class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-white text-stone-600 hover:border-stone-900 hover:text-stone-900 hover:underline cursor-pointer">Reset</button>
-        <button type="submit"
-          class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer">Submit</button>
-      </div>
-
-      <p class="text-sm text-red-500 my-2" data-error="form-error" role="alert" aria-live="polite" data-error="form"
-        aria-hidden="true">
-      </p>
-
-    </form>
-  </div>
-
-  <div id="dashboardContent">
-    aaa
-  </div>
-
   <!-- App container -->
-  <main id="mainAppContainer">
+  <main id="mainAppContainer" class="text-base">
   </main>
 
 

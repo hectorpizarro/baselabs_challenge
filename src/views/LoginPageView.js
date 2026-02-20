@@ -1,10 +1,12 @@
+import _ from "underscore";
 import { BaseView } from "../BaseView.js";
 import { SessionModel } from "../models/SessionModel.js";
 import { setSessionHeader } from "../setSessionHeader.js";
+import templateHtml from "../templates/login.html";
+
+const compiled = _.template(templateHtml);
 
 const LoginPageView = BaseView.extend({
-	el: "#loginContent",
-
 	initialize: function (model) {
 		this.model = model;
 		this.listenTo(this.model, "change", this.render);
@@ -21,6 +23,10 @@ const LoginPageView = BaseView.extend({
 	},
 
 	render: function () {
+		const html = compiled({});
+
+		this.$el.html(html);
+
 		this.clearForm();
 
 		const errorUsername = this.model.get("username");
@@ -60,7 +66,7 @@ const LoginPageView = BaseView.extend({
 
 					setSessionHeader(sessionId);
 
-					Backbone.history.navigate("dashboard");
+					Backbone.history.navigate("dashboard", { trigger: true });
 				},
 				error: function (_, xhr) {
 					const errorData = xhr.responseJSON;
@@ -68,10 +74,6 @@ const LoginPageView = BaseView.extend({
 				},
 			},
 		);
-	},
-
-	onClose: function () {
-		this.model.destroy();
 	},
 });
 
