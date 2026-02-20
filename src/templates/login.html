@@ -7,9 +7,11 @@
         <div class="flex flex-col">
             <input type="text" class="border-2 border-stone-400 rounded-lg px-2 py-1"
                 aria-labelledby="field-label__username" name="field-input__username" id="field-input__username"
-                maxlength="250" required data-field="username" />
+                maxlength="250" required data-field="username" value="<%= username %>" />
             <span class="text-sm text-red-500 pl-2 hidden" data-error="username" role="alert" aria-live="polite"
-                aria-hidden="true"></span>
+                aria-hidden="true">
+                <%= error_username %>
+            </span>
         </div>
 
         <label id="field-label__password" for="field-input__password" data-label="password">Password</label>
@@ -17,9 +19,11 @@
         <div class="flex flex-col">
             <input type="password" class="border-2 border-stone-400 rounded-lg px-2 py-1"
                 aria-labelledby="field-label__password" name="field-input__password" id="field-input__password"
-                maxlength="10" required data-field="password" />
-            <span class="text-sm text-red-500" data-error="password" role="alert" aria-live="polite"
-                aria-hidden="true"></span>
+                maxlength="10" required data-field="password" value="<%= password %>" />
+            <span class="text-sm text-red-500 pl-2 hidden" data-error="password" role="alert" aria-live="polite"
+                aria-hidden="true">
+                <%= error_password %>
+            </span>
         </div>
 
     </fieldset>

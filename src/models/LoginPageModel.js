@@ -1,52 +1,78 @@
 import * as Z from "zod";
 
+/**
+ * Login page model, handle form actions and stores values and errors
+ */
 const LoginPageModel = Backbone.Model.extend({
-	//Fields error messages
+	/**
+	 * Model attributes, stores values and error messages
+	 */
 	defaults: {
 		username: "",
 		password: "",
-		form: "",
+		error_username: "",
+		error_password: "",
+		error_form: "",
 	},
+
+	/**
+	 * Clears all errors
+	 */
 	resetForm: function () {
 		this.set({
 			username: "",
 			password: "",
-			form: "",
+			error_username: "",
+			error_password: "",
+			error_form: "",
 		});
 	},
-	submitForm: function (username, password) {
+
+	/**
+	 * Validates form, returns true if validation is successful
+	 * @param {string} username
+	 * @param {string} password
+	 * @returns boolean
+	 */
+	validateForm: function (username, password) {
 		const result = LoginSchema.safeParse({ username, password });
 		if (result.success) {
 			return true;
 		}
 
-		let errorUsername = "";
-		let errorPassword = "";
-		let errorForm = "";
+		const updatedModel = {
+			username,
+			password,
+			error_username: "",
+			error_password: "",
+			error_form: "",
+		};
+
 		result.error.issues.forEach(({ message, path }) => {
 			const id = path?.[0];
 			switch (id) {
 				case "username":
-					errorUsername = message;
+					updatedModel.error_username = message;
 					break;
 				case "password":
-					errorPassword = message;
+					updatedModel.error_password = message;
 					break;
 				default:
-					errorForm = message;
+					updatedModel.error_form = message;
 					break;
 			}
 		});
-		this.set({
-			username: errorUsername,
-			password: errorPassword,
-			form: errorForm,
-		});
+
+		// Update model attributes to trigger a new render to show messages
+		this.set(updatedModel);
 
 		return false;
 	},
 });
 
+/**
+ * Zod schema, used for form validation
+ */
 const LoginSchema = Z.object({
 	username: Z.string().min(3, "Username must be at least 3 characters"),
 	password: Z.string().min(3, "Password must be at least 3 characters"),

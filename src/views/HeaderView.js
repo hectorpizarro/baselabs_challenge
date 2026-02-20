@@ -1,19 +1,37 @@
 import { headerEvent } from "../events/headerEvent";
 
+/**
+ * Stand alone view, used for header management:
+ *   - Toggles Logout button.
+ *   - Shows error toast.
+ */
 const HeaderView = Backbone.View.extend({
+	/**
+	 * Element id, already visible in main html
+	 */
 	el: "#headerContainer",
 
+	/**
+	 * Events
+	 */
 	events: {
 		"click [data-logout]": "handleLogout",
 		"click [data-errorButton]": "handleCloseError",
 	},
 
+	/**
+	 * Initialization function. Lisntes to global event 'headerEvent'
+	 * to show error toast or toggle Logout button.
+	 */
 	initialize: function () {
 		this.listenTo(headerEvent, "error", this.showError);
 		this.listenTo(headerEvent, "login", this.render);
 		this.render();
 	},
 
+	/**
+	 * Render function, toggles Logout visibility.
+	 */
 	render: function () {
 		const sessionId = sessionStorage.getItem("sessionId");
 		if (sessionId) {
@@ -23,6 +41,11 @@ const HeaderView = Backbone.View.extend({
 		}
 	},
 
+	/**
+	 * Executed when Logout button is clicked.
+	 * Deletes session from sessionStorage, calls render() to hide button and
+	 * moves route to / )login page).
+	 */
 	handleLogout: function () {
 		sessionStorage.removeItem("sessionId");
 		sessionStorage.removeItem("fullname");
@@ -30,10 +53,17 @@ const HeaderView = Backbone.View.extend({
 		Backbone.history.navigate("", { trigger: true });
 	},
 
+	/**
+	 * Executed when error toast is clicked, hides toast.
+	 */
 	handleCloseError: function () {
 		this.$("[data-toast]").removeClass("right-12").addClass("right-[-100%]");
 	},
 
+	/**
+	 * Executed when headerEvent 'error' is triggered, shows error toast.
+	 * @param {object} event - headerEvent Event, includes message attribute.
+	 */
 	showError: function (event) {
 		this.$("[data-toast]").removeClass("right-[-100%]").addClass("right-12");
 		this.$("[data-toast] p").text(event.message);
