@@ -24,8 +24,12 @@ const DashboardPageView = BaseView.extend({
 	 */
 	initialize: function (model) {
 		this.model = model;
+		this.abortController = new AbortController();
 		this.listenTo(this.model, "change", this.render);
-		this.model.fetch({ error: this.onProtectedError });
+		this.model.fetch({
+			signal: this.abortController.signal,
+			error: this.onProtectedError,
+		});
 	},
 
 	/**
@@ -44,6 +48,7 @@ const DashboardPageView = BaseView.extend({
 			{},
 			{
 				context: this,
+				signal: this.abortController.signal,
 				success: function () {
 					// Render again to show next purchase warning
 					this.render();

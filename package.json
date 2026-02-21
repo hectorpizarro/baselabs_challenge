@@ -8,6 +8,7 @@
 		"clean": "rimraf public/javascripts",
 		"start": "pnpm build:production && pnpm run-app",
 		"run-app": "node bin/www",
+		"run-dev": "NODE_DEBUG='challenge-app' node bin/www",
 		"build-js": "pnpm clean && rollup -c -w",
 		"db:push": "drizzle-kit push"
 	},

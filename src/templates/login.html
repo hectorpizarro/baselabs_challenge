@@ -30,8 +30,11 @@
 
     <div class="flex flex-col sm:flex-row gap-4 mt-4">
         <button type="reset" data-reset="form__reset"
-            class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-white text-stone-600 hover:border-stone-900 hover:text-stone-900 hover:underline cursor-pointer">Reset</button>
-        <button type="submit"
-            class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer">Submit</button>
+            class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-white text-stone-600 hover:border-stone-900 hover:text-stone-900 hover:underline cursor-pointer disabled:opacity-75 disabled:pointer-events-none">Reset</button>
+        <button type="submit" data-submit="form__submit"
+            class="flex align-center gap-2 border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer disabled:opacity-75 disabled:pointer-events-none">
+            <span>Submit</span>
+            <span class="lds-dual-ring hidden"></span>
+        </button>
     </div>
 </form>

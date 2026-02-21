@@ -16,6 +16,9 @@ const LoginPageView = BaseView.extend({
 	initialize: function (model) {
 		this.model = model;
 		this.listenTo(this.model, "change", this.render);
+
+		// used to abort model Ajax requests
+		this.abortController = new AbortController();
 	},
 
 	/**
@@ -110,6 +113,19 @@ const LoginPageView = BaseView.extend({
 		this.model.resetForm();
 	},
 
+	// Adds/removes disable attribute to buttons and loader
+	toggleButtons: function (isLoading) {
+		if (isLoading) {
+			this.$("[data-reset]").prop("disabled", true);
+			this.$("[data-submit]").prop("disabled", true);
+			this.$(".lds-dual-ring").removeClass("hidden");
+		} else {
+			this.$("[data-reset]").prop("disabled", false);
+			this.$("[data-submit]").prop("disabled", false);
+			this.$(".lds-dual-ring").addClass("hidden");
+		}
+	},
+
 	/**
 	 * Executed when form is submitted:
 	 *  - Validates form.
@@ -123,6 +139,8 @@ const LoginPageView = BaseView.extend({
 
 		const username = this.$("[data-field='username']").val();
 		const password = this.$("[data-field='password']").val();
+		this.toggleButtons(true);
+
 		if (this.model.validateForm(username, password)) {
 			// data is valid, send API request to log in
 			const sessionModel = new SessionModel();
@@ -130,7 +148,10 @@ const LoginPageView = BaseView.extend({
 				{ username, password },
 				{
 					context: this,
+					signal: this.abortController.signal,
 					success: function (model, _) {
+						this.toggleButtons(false);
+
 						const sessionId = model.get("sessionId");
 						const fullname = model.get("fullname");
 
@@ -143,6 +164,8 @@ const LoginPageView = BaseView.extend({
 						Backbone.history.navigate("dashboard", { trigger: true });
 					},
 					error: function (_, response) {
+						this.toggleButtons(false);
+
 						const errorData = response.responseJSON || {
 							error: "Unknown error",
 						};
