@@ -31,7 +31,7 @@ const getTotalCorns = async (request, response, next) => {
 const purchaseCorn = async (request, response, next) => {
 	try {
 		// Send a transaction in service to validate and apply new purchase
-		const { totalCorns, timeLeft } = await cornService.putCornPurchase(
+		const { totalCorns, timeLeft } = await cornService.createCornPurchase(
 			request.user.user_id,
 		);
 		response.status(200).json({ totalCorns, timeLeft });

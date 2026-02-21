@@ -24,6 +24,11 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/api", apiRouter);
 
+// Catch non API routes and serve index.html
+app.get("*", (req, res) => {
+	res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
 // 404 handler
 app.use((request, response, next) => {
 	const error = new Error("Resource Not Found");

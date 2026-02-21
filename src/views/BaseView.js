@@ -10,6 +10,10 @@ const BaseView = Backbone.View.extend({
 	close: function () {
 		this.remove();
 		this.unbind();
+
+		// Abort any in-flight requests
+		this.abortController?.abort();
+
 		if (this.onClose) {
 			this.onClose();
 		}

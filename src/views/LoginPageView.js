@@ -139,11 +139,13 @@ const LoginPageView = BaseView.extend({
 
 		const username = this.$("[data-field='username']").val();
 		const password = this.$("[data-field='password']").val();
-		this.toggleButtons(true);
 
 		if (this.model.validateForm(username, password)) {
 			// data is valid, send API request to log in
 			const sessionModel = new SessionModel();
+			// show loading spinner
+			this.toggleButtons(true);
+			// send API request to log in
 			sessionModel.save(
 				{ username, password },
 				{

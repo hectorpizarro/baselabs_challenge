@@ -38,11 +38,11 @@ const createSession = async (request, response, next) => {
 
 		if (error) {
 			// Response auth error on any db error
-			response.status(401).json({ error: error.message });
-		} else {
-			// Return sessionData in response on success
-			response.status(200).json(sessionData);
+			throw new AppError(error.message, 401);
 		}
+
+		// Return sessionData in response on success
+		response.status(200).json(sessionData);
 	} catch (error) {
 		next(error);
 	}

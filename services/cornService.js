@@ -42,7 +42,7 @@ const getCornPurchaseTotal = async (userId) => {
  * @param {string} userId - User id
  * @returns object - { totalCorns, timeLeft }
  */
-const putCornPurchase = async (userId) => {
+const createCornPurchase = async (userId) => {
 	// Process all in a single transaction
 	const dbResult = await db.transaction(async (transaction) => {
 		// Gatekeeper: lock this user row until transaction is completed
@@ -116,4 +116,4 @@ const getTimeLeft = (dbNow, lastPurchase) => {
 		: Math.ceil((PURCHASE_RATE_TIME - diffMilliseconds) / 1000);
 };
 
-export default { getCornPurchaseTotal, putCornPurchase };
+export default { getCornPurchaseTotal, createCornPurchase };

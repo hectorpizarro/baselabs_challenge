@@ -16,9 +16,9 @@
 		"@supabase/supabase-js": "^2.97.0",
 		"dotenv": "^17.3.1",
 		"drizzle-orm": "^0.45.1",
-		"express": "~4.16.1",
+		"express": "^4.22.0",
 		"jquery": "^3.7.1",
-		"morgan": "~1.9.1",
+		"morgan": "~1.10.1",
 		"postgres": "^3.4.8",
 		"underscore": "^1.13.7",
 		"zod": "^4.3.6"

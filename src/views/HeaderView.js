@@ -71,6 +71,7 @@ const HeaderView = Backbone.View.extend({
 
 	/**
 	 * Executed when headerEvent 'error' is triggered, shows error toast.
+	 * (Demo note: For production version error toast should stop floating on mobile.)
 	 * @param {object} event - headerEvent Event, includes message attribute.
 	 */
 	showError: function (event) {

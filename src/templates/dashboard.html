@@ -7,7 +7,7 @@
         <p>You have purchased <%= totalCorns %> corn<%= totalCorns===1 ? '' : 's' %>.</p>
         <div class="flex gap-2 mt-4 items-center">
             <button type="button"
-                class="border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer disabled:opacity-75 disabled:pointer-events-none"
+                class="flex align-center gap-2 border-1 px-4 py-2 rounded-lg border-stone-600 bg-stone-600 text-white hover:border-stone-900 hover:bg-stone-900 hover:underline cursor-pointer disabled:opacity-75 disabled:pointer-events-none"
                 data-button="purchaseButton">
                 <span>Buy a corn</span>
                 <span class="lds-dual-ring hidden"></span>
@@ -18,7 +18,8 @@
 
         </div>
 
-        <ul class="mt-4">
+        <ul class="mt-4 text-stone-600">
+            <li class="font-bold">Notes for the demo:</li>
             <li>Button is not disabled on purpose to show the backend error if purchase is too fast.</li>
             <li>In production version a skeleton should render waiting for the first API request response with corns
                 total.</li>
