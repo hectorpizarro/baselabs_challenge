@@ -19,9 +19,8 @@ const BaseView = Backbone.View.extend({
 	 * Used as API error callback on protected views
 	 * @param {object} model - View model
 	 * @param {object} response - xHR response
-	 * @param {object} options - options
 	 */
-	onProtectedError: function (_, response, __) {
+	onProtectedError: function (_, response) {
 		const httpStatus = response.status;
 		if (httpStatus === 401) {
 			headerEvent.trigger("error", {
@@ -29,9 +28,9 @@ const BaseView = Backbone.View.extend({
 			});
 			headerEvent.trigger("logout");
 		} else {
-			const errorData = response.responseJSON;
+			const errorData = response.responseJSON || { error: "Unknown error" };
 			headerEvent.trigger("error", {
-				message: errorData.error || "Unknown error",
+				message: errorData.error,
 			});
 		}
 	},

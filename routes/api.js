@@ -3,7 +3,7 @@ import cornController from "../controllers/cornController.js";
 import sessionController from "../controllers/sessionController.js";
 import { authenticate } from "../middleware/auth.js";
 
-// App API routes
+// App API routes, no CORS protection as app and FE share same origin
 
 const router = express.Router();
 

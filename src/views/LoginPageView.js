@@ -133,6 +133,8 @@ const LoginPageView = BaseView.extend({
 					success: function (model, _) {
 						const sessionId = model.get("sessionId");
 						const fullname = model.get("fullname");
+
+						// Use sessionStorage for demo purposes
 						sessionStorage.setItem("sessionId", sessionId);
 						sessionStorage.setItem("fullname", fullname);
 
@@ -140,8 +142,10 @@ const LoginPageView = BaseView.extend({
 
 						Backbone.history.navigate("dashboard", { trigger: true });
 					},
-					error: function (_, xhr) {
-						const errorData = xhr.responseJSON;
+					error: function (_, response) {
+						const errorData = response.responseJSON || {
+							error: "Unknown error",
+						};
 						headerEvent.trigger("error", {
 							message: errorData.error || "Invalid login",
 						});

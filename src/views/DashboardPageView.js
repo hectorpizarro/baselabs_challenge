@@ -40,6 +40,7 @@ const DashboardPageView = BaseView.extend({
 	 */
 	handlePurchase: function () {
 		this.model.save(
+			// Sends full model, for production should replace with ajax
 			{},
 			{
 				context: this,
@@ -59,7 +60,7 @@ const DashboardPageView = BaseView.extend({
 	 */
 	render: function () {
 		const timeLeft = this.model.get("timeLeft");
-		clearInterval(this.timeLeftTimeoutId);
+		clearTimeout(this.timeLeftTimeoutId);
 
 		if (timeLeft > 0) {
 			// update purchase warning time
@@ -77,6 +78,11 @@ const DashboardPageView = BaseView.extend({
 		this.$el.html(html);
 
 		return this;
+	},
+
+	// called in BaseView to clear memory
+	onClose: function () {
+		clearTimeout(this.timeLeftTimeoutId);
 	},
 });
 

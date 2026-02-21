@@ -1,8 +1,9 @@
 // Custom error, defines a 'timeLeft' param in seconds
 class RateLimitError extends Error {
-	constructor(seconds) {
-		super("RATE_LIMIT_ERROR");
-		this.timeLeft = seconds;
+	constructor(timeLeft) {
+		super("Too many purchase requests, please buy a corn per minute.");
+		this.timeLeft = timeLeft;
+		this.statusCode = 429;
 		this.name = "RateLimitError";
 	}
 }

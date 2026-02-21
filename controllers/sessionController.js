@@ -1,4 +1,14 @@
+import * as Z from "zod";
+import { AppError } from "../errors/AppError.js";
 import sessionService from "../services/sessionService.js";
+
+/**
+ * Zod schema, used for form validation
+ */
+const LoginSchema = Z.object({
+	username: Z.email("Invalid username"),
+	password: Z.string().min(3, "Password must be at least 3 characters"),
+});
 
 /**
  * Handles POST request for login, returns in response:
@@ -6,16 +16,24 @@ import sessionService from "../services/sessionService.js";
  *
  * @param {object} request - Request object
  * @param {object} response - Response object
+ * @param {function} next - Next function
  */
-const createSession = async (request, response) => {
+const createSession = async (request, response, next) => {
 	// POST request should send username, password
-	const { username, password } = request.body;
+	const result = LoginSchema.safeParse({
+		username: request.body?.username,
+		password: request.body?.password,
+	});
 
 	try {
+		if (!result.success) {
+			throw new AppError("Invalid credentials", 400);
+		}
+
 		// POST request in service to create Supabase auth session
 		const { sessionData, error } = await sessionService.postSession(
-			username,
-			password,
+			result.data.username,
+			result.data.password,
 		);
 
 		if (error) {
@@ -26,8 +44,7 @@ const createSession = async (request, response) => {
 			response.status(200).json(sessionData);
 		}
 	} catch (error) {
-		// DB or network error
-		response.status(500).json({ error: error.message });
+		next(error);
 	}
 };
 

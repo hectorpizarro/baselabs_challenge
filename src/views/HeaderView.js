@@ -1,4 +1,4 @@
-import { headerEvent } from "../events/headerEvent";
+import { headerEvent } from "../events/headerEvent.js";
 
 /**
  * Stand alone view, used for header management:
@@ -48,9 +48,17 @@ const HeaderView = Backbone.View.extend({
 	 * moves route to / )login page).
 	 */
 	handleLogout: function () {
+		// Remove data from sessionStorage
 		sessionStorage.removeItem("sessionId");
 		sessionStorage.removeItem("fullname");
+
+		// Remove session header from jQuery ajax setup
+		$.ajaxSetup({ beforeSend: null });
+
+		// Render again to hide logout button
 		this.render();
+
+		// Redirect to login
 		Backbone.history.navigate("", { trigger: true });
 	},
 

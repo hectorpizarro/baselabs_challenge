@@ -2,21 +2,27 @@ import { eq } from "drizzle-orm";
 import { db } from "../db/index.js";
 import { bl_user } from "../db/schema.js";
 import { supabase } from "../db/supabase.js";
-import { debug } from "../lib/debug.js";
+import { AppError } from "../errors/AppError.js";
 
+/**
+ * Authenticates a request
+ * @param {object} request - Request object
+ * @param {object} response - Response object
+ * @param {function} next - Next function
+ */
 const authenticate = async (request, response, next) => {
 	// Find session token in 'Authorization' header
 	const authHeader = request.headers.authorization;
 
-	if (!authHeader || !authHeader.startsWith("Bearer ")) {
-		// No header or invalid header content
-		return response.status(401).json({ message: "Please login" });
-	}
-
-	// Session token
-	const token = authHeader.split(" ")[1];
-
 	try {
+		if (!authHeader || !authHeader.startsWith("Bearer ")) {
+			// No header or invalid header content
+			throw new AppError("Invalid token", 401);
+		}
+
+		// Session token
+		const token = authHeader.split(" ")[1];
+
 		// get user data from Supabase auth table
 		const {
 			data: { user },
@@ -25,7 +31,7 @@ const authenticate = async (request, response, next) => {
 
 		if (error || !user) {
 			// Session invalid
-			throw new Error("Invalid token");
+			throw new AppError("Invalid token", 401);
 		}
 
 		// get user profile from db table
@@ -38,7 +44,7 @@ const authenticate = async (request, response, next) => {
 		if (!profile || !profile[0]) {
 			// Critical error, bl_user is not in sync with Supabase auth table
 			// Sync is out of scope for this demo
-			throw new Error("Invalid user");
+			throw new AppError("Invalid user", 401);
 		}
 
 		// Add found user to request object
@@ -47,8 +53,7 @@ const authenticate = async (request, response, next) => {
 		// Continue routing, now with user data added
 		next();
 	} catch (error) {
-		debug("DB error", error);
-		response.status(401).json({ error: "Unauthorized" });
+		next(error);
 	}
 };
 

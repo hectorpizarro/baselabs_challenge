@@ -74,7 +74,7 @@ const LoginPageModel = Backbone.Model.extend({
  * Zod schema, used for form validation
  */
 const LoginSchema = Z.object({
-	username: Z.string().min(3, "Username must be at least 3 characters"),
+	username: Z.email("Invalid username"),
 	password: Z.string().min(3, "Password must be at least 3 characters"),
 });
 

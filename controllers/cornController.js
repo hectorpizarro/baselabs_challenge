@@ -1,5 +1,3 @@
-import { RateLimitError } from "../errors/RateLimitError.js";
-import { debug } from "../lib/debug.js";
 import cornService from "../services/cornService.js";
 
 /**
@@ -8,8 +6,9 @@ import cornService from "../services/cornService.js";
  *   { totalCorns: number, timeLeft: number }
  * @param {object} request - Request object
  * @param {object} response - Response object
+ * @param {function} next - Next function
  */
-const getTotalCorns = async (request, response) => {
+const getTotalCorns = async (request, response, next) => {
 	try {
 		// GET request in service to get data
 		const { totalCorns, timeLeft } = await cornService.getCornPurchaseTotal(
@@ -17,9 +16,7 @@ const getTotalCorns = async (request, response) => {
 		);
 		response.status(200).json({ totalCorns, timeLeft });
 	} catch (error) {
-		debug("getTotalCorns error", error);
-		// DB or network error
-		response.status(500).json({ error: error.message });
+		next(error);
 	}
 };
 
@@ -29,8 +26,9 @@ const getTotalCorns = async (request, response) => {
  *   { totalCorns, timeLeft }
  * @param {object} request - Request object
  * @param {object} response - Response object
+ * @param {function} next - Next function
  */
-const purchaseCorn = async (request, response) => {
+const purchaseCorn = async (request, response, next) => {
 	try {
 		// Send a transaction in service to validate and apply new purchase
 		const { totalCorns, timeLeft } = await cornService.putCornPurchase(
@@ -38,16 +36,7 @@ const purchaseCorn = async (request, response) => {
 		);
 		response.status(200).json({ totalCorns, timeLeft });
 	} catch (error) {
-		debug("purchaseCorn error", error);
-
-		if (error instanceof RateLimitError) {
-			// Custom error, user can't buy a new corn so fast
-			return response.status(429).json({
-				error: "Too many purchase requests, please buy a corn per minute.",
-				timeLeft: error.timeLeft,
-			});
-		}
-		response.status(500).json({ error: "Internal Server Error" });
+		next(error);
 	}
 };
 

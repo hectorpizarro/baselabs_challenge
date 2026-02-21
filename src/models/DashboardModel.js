@@ -10,10 +10,12 @@ const DashboardModel = Backbone.Model.extend({
 	/**
 	 * Model attributes
 	 */
-	defaults: {
-		fullname: sessionStorage.getItem("fullname"),
-		totalCorns: 0,
-		timeLeft: 0,
+	defaults: function () {
+		return {
+			fullname: sessionStorage.getItem("fullname"),
+			totalCorns: 0,
+			timeLeft: 0,
+		};
 	},
 
 	/**
