@@ -113,7 +113,7 @@ const LoginPageView = BaseView.extend({
 		this.model.resetForm();
 	},
 
-	// Adds/removes disable attribute to buttons and loader
+	// Adds/removes disable attribute to buttons, toggles loader
 	toggleButtons: function (isLoading) {
 		if (isLoading) {
 			this.$("[data-reset]").prop("disabled", true);

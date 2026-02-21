@@ -39,10 +39,22 @@ const DashboardPageView = BaseView.extend({
 		"click [data-button='purchaseButton']": "handlePurchase",
 	},
 
+	// Adds/removes disable attribute to button, toggles loader
+	toggleButton: function (isLoading) {
+		if (isLoading) {
+			this.$("[data-button]").prop("disabled", true);
+			this.$(".lds-dual-ring").removeClass("hidden");
+		} else {
+			this.$("[data-button]").prop("disabled", false);
+			this.$(".lds-dual-ring").addClass("hidden");
+		}
+	},
+
 	/**
 	 * Executed when user clicks the purchase button.
 	 */
 	handlePurchase: function () {
+		this.toggleButton(true);
 		this.model.save(
 			// Sends full model, for production should replace with ajax
 			{},
@@ -50,10 +62,15 @@ const DashboardPageView = BaseView.extend({
 				context: this,
 				signal: this.abortController.signal,
 				success: function () {
+					this.toggleButton(false);
+
 					// Render again to show next purchase warning
 					this.render();
 				},
-				error: this.onProtectedError,
+				error: function (model, response) {
+					this.toggleButton(false);
+					this.onProtectedError(model, response);
+				},
 			},
 		);
 	},

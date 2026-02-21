@@ -37,6 +37,11 @@ app.use((error, request, response, next) => {
 	// Return a 500 if no HTTP status defined
 	const statusCode = error.statusCode || 500;
 
+	/*
+	In production all 5xx errors would be logged to an external service
+	here, like Sentry.
+	*/
+
 	// Return generic message if no message defined
 	const jsonResponse = {
 		error: error.message || "Internal Server Error",
