@@ -86,7 +86,7 @@ const putCornPurchase = async (userId) => {
 		await transaction.insert(bl_corn).values({ user_id: userId });
 
 		return {
-			// Safe to add from value as gatekeeper assures this is atomic
+			// Safe to add from value as transaction+lock assures this is atomic
 			totalCorns: totalCorns + 1,
 
 			// time left is the rate limit in seconds
