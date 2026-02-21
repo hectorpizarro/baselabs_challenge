@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Base Labs Challenge</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
+  <!-- Using tailwind CDN for demo, production should add it to bundle -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
@@ -35,9 +36,12 @@
   </main>
 
   <!-- Scripts execute after HTML is rendered. Order is critical -->
+  <!-- Using scripts for demo, production should bundle all in a single js file -->
   <script type="text/javascript" src="/javascripts/jquery.min.js" defer></script>
   <script type="text/javascript" src="/javascripts/underscore-umd-min.js" defer></script>
   <script type="text/javascript" src="/javascripts/backbone-min.js" defer></script>
+
+  <!-- App is executed after all scripts are loaded -->
   <script type="text/javascript" src="/javascripts/bundle.js" defer></script>
 </body>
 

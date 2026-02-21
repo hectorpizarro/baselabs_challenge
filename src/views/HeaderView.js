@@ -20,12 +20,13 @@ const HeaderView = Backbone.View.extend({
 	},
 
 	/**
-	 * Initialization function. Lisntes to global event 'headerEvent'
+	 * Initialization function. Listen to global event 'headerEvent'
 	 * to show error toast or toggle Logout button.
 	 */
 	initialize: function () {
 		this.listenTo(headerEvent, "error", this.showError);
 		this.listenTo(headerEvent, "login", this.render);
+		this.listenTo(headerEvent, "logout", this.handleLogout);
 		this.render();
 	},
 

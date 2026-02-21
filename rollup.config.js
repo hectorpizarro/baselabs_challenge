@@ -9,7 +9,8 @@ export default {
 		file: "public/javascripts/bundle.js",
 		format: "iife",
 		globals: {
-			underscore: "_", // Maps 'import _' to the global 'window._'
+			// Maps 'import _' to the global 'window._'
+			underscore: "_",
 		},
 		sourcemap: true,
 	},

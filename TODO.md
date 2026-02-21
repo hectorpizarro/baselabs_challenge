@@ -1,1 +1,6 @@
 - add file hashes
+- animations, loaders, skeletons
+- documentation
+- video
+- verify table indexes
+- missing logs

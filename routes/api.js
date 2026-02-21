@@ -3,9 +3,12 @@ import cornController from "../controllers/cornController.js";
 import sessionController from "../controllers/sessionController.js";
 import { authenticate } from "../middleware/auth.js";
 
+// App API routes
+
 const router = express.Router();
 
 // Public routes
+
 router.post("/session", sessionController.createSession);
 
 // Authenticated routes

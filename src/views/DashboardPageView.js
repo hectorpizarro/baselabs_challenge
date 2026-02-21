@@ -1,5 +1,4 @@
 import _ from "underscore";
-import { headerEvent } from "../events/headerEvent.js";
 import templateHtml from "../templates/dashboard.html";
 import { BaseView } from "./BaseView.js";
 
@@ -26,13 +25,7 @@ const DashboardPageView = BaseView.extend({
 	initialize: function (model) {
 		this.model = model;
 		this.listenTo(this.model, "change", this.render);
-		this.model.fetch({
-			error: () => {
-				headerEvent.trigger("error", {
-					message: "Error loading data, please reload",
-				});
-			},
-		});
+		this.model.fetch({ error: this.onProtectedError });
 	},
 
 	/**
@@ -54,10 +47,7 @@ const DashboardPageView = BaseView.extend({
 					// Render again to show next purchase warning
 					this.render();
 				},
-				error: function (_, xhr) {
-					const errorData = xhr.responseJSON;
-					headerEvent.trigger("error", { message: errorData.error });
-				},
+				error: this.onProtectedError,
 			},
 		);
 	},

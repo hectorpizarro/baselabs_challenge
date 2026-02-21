@@ -3,13 +3,23 @@ import { db } from "../db/index.js";
 import { bl_user } from "../db/schema.js";
 import { supabase } from "../db/supabase.js";
 
+/**
+ * Process a login flow:
+ *   - Authentication using Supabase auth feature.
+ *   - If auth successful load user profile from db.
+ * @param {string} email - login email
+ * @param {string} password - login password
+ * @returns object - { sessionData, error }
+ */
 const postSession = async (email, password) => {
+	// Query Supabase auth table for authentication
 	const { data, error } = await supabase.auth.signInWithPassword({
 		email,
 		password,
 	});
 
 	if (error) {
+		// Invalid username/password or network error
 		return { sessionData: null, error };
 	}
 
@@ -20,6 +30,11 @@ const postSession = async (email, password) => {
 		.where(eq(bl_user.user_id, data.user.id))
 		.limit(1);
 
+	if (!userProfile || !userProfile[0]) {
+		// Critical error, profile table is not in sync with Supabase auth table
+		throw new Error("Critical sync error");
+	}
+
 	return {
 		sessionData: {
 			sessionId: data.session.access_token,
@@ -27,27 +42,6 @@ const postSession = async (email, password) => {
 		},
 		error: null,
 	};
-
-	// 3. Send both back to Backbone
-	// res.json({
-	// 	message: "Logged in",
-	// 	session: data.session, // Contains the access_token
-	// 	user: userProfile[0], // Contains fullname and total_purchases
-	// });
-
-	// return {
-	// 	sessionId: MOCK_SESSION.sessionId,
-	// 	fullname: "John Doe",
-	// };
 };
 
 export default { postSession };
-
-/*
-  try {
-    const session = await someDbCall();
-    res.json(session);
-  } catch (err) {
-    next(err); // forwards to error middleware
-  }
-*/
