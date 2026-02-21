@@ -143,7 +143,7 @@ const LoginPageView = BaseView.extend({
 					error: function (_, xhr) {
 						const errorData = xhr.responseJSON;
 						headerEvent.trigger("error", {
-							message: errorData.message || "Invalid login",
+							message: errorData.error || "Invalid login",
 						});
 					},
 				},

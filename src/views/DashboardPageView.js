@@ -56,7 +56,7 @@ const DashboardPageView = BaseView.extend({
 				},
 				error: function (_, xhr) {
 					const errorData = xhr.responseJSON;
-					headerEvent.trigger("error", { message: errorData.message });
+					headerEvent.trigger("error", { message: errorData.error });
 				},
 			},
 		);

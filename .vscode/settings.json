@@ -1,6 +1,6 @@
 {
 	"search.exclude": {
-		"**/backbone": true,
+		"backbone-min.js": true,
 		"**/node_modules": true,
 		"**/public": true,
 		"pnpm-lock.yaml": true

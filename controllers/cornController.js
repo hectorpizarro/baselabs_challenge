@@ -1,25 +1,32 @@
-import { ERRORS } from "../services/constants.js";
+import { RateLimitError } from "../errors/RateLimitError.js";
 import cornService from "../services/cornService.js";
 
-const getTotalCorns = (request, response) => {
-	const { sessionId } = request;
-	const { totalCorns, timeLeft } = cornService.getCornPurchaseTotal(sessionId);
-	response.status(200).json({ totalCorns, timeLeft });
-};
-
-const purchaseCorn = (request, response) => {
-	const { sessionId } = request;
-
+const getTotalCorns = async (request, response) => {
 	try {
-		const { totalCorns, timeLeft } = cornService.putCornPurchase(sessionId);
+		const { totalCorns, timeLeft } = await cornService.getCornPurchaseTotal(
+			request.user.user_id,
+		);
 		response.status(200).json({ totalCorns, timeLeft });
 	} catch (error) {
-		if (ERRORS[error.message]) {
-			const { status, message } = ERRORS[error.message];
-			response.status(status).json({ message });
-		} else {
-			response.status(500).json({ message: error.message });
+		// DB or network error
+		response.status(500).json({ error: error.message });
+	}
+};
+
+const purchaseCorn = async (request, response) => {
+	try {
+		const { totalCorns, timeLeft } = await cornService.putCornPurchase(
+			request.user.user_id,
+		);
+		response.status(200).json({ totalCorns, timeLeft });
+	} catch (error) {
+		if (error instanceof RateLimitError) {
+			return response.status(429).json({
+				error: "Too many purchase requests, please buy a corn per minute.",
+				timeLeft: error.timeLeft,
+			});
 		}
+		response.status(500).json({ error: "Internal Server Error" });
 	}
 };
 
