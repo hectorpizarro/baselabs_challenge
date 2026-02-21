@@ -1,25 +1,32 @@
-import { debuglog } from "node:util";
 import { eq, sql } from "drizzle-orm";
 import { db } from "../db/index.js";
-import { bl_corn } from "../db/schema.js";
+import { bl_corn, bl_user } from "../db/schema.js";
 import { RateLimitError } from "../errors/RateLimitError.js";
+import { debug } from "../lib/debug.js";
 import { PURCHASE_RATE_TIME } from "./constants.js";
 
-const debug = debuglog("challenge-app");
 //TODO check table indexes
 
 const getCornPurchaseTotal = async (userId) => {
+	debug("A1");
 	const [stats] = await db
 		.select({
 			totalCorns: sql`count(*)`.mapWith(Number),
-			lastPurchase: sql`max(${bl_corn.created_at})`,
-			dbNow: sql`now()`,
+			lastPurchase: sql`max(${bl_corn.created_at})`.mapWith(bl_corn.created_at),
+			dbNow: sql`now()`.mapWith(bl_corn.created_at),
 		})
 		.from(bl_corn)
 		.where(eq(bl_corn.user_id, userId));
+
+	debug("A2", stats);
+
 	if (!stats) {
+		debug("A3");
 		throw new Error("Purchase history not available");
 	}
+
+	debug("A4", stats.dbNow);
+
 	const { totalCorns, lastPurchase, dbNow } = stats;
 	const timeLeft = getTimeLeft(dbNow, lastPurchase);
 
@@ -27,8 +34,6 @@ const getCornPurchaseTotal = async (userId) => {
 };
 
 const putCornPurchase = async (userId) => {
-	debug("A1", userId);
-
 	const dbResult = await db.transaction(async (transaction) => {
 		// Gatekeeper: lock user row until transaction is completed
 		const [user] = await transaction
@@ -40,15 +45,16 @@ const putCornPurchase = async (userId) => {
 		if (!user) {
 			throw new Error("User not found");
 		}
-		debug("user", user);
 
 		// Get lastPurchase and dbNow Date objects for validation.
 		// lastPurchase is null if there are no purchases.
 		const [stats] = await transaction
 			.select({
 				totalCorns: sql`count(*)`.mapWith(Number),
-				lastPurchase: sql`max(${bl_corn.created_at})`,
-				dbNow: sql`now()`,
+				lastPurchase: sql`max(${bl_corn.created_at})`.mapWith(
+					bl_corn.created_at,
+				),
+				dbNow: sql`now()`.mapWith(bl_corn.created_at),
 			})
 			.from(bl_corn)
 			.where(eq(bl_corn.user_id, userId));
@@ -70,7 +76,7 @@ const putCornPurchase = async (userId) => {
 		return {
 			// Safe to add from value as gatekeeper assures this is atomic
 			totalCorns: totalCorns + 1,
-			timeLeft: PURCHASE_RATE_TIME,
+			timeLeft: Math.ceil(PURCHASE_RATE_TIME / 1000),
 		};
 	});
 

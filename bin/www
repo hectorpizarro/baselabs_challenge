@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 import http from "node:http";
-import { debuglog } from "node:util";
 import app from "../app.js";
+import { debug } from "../lib/debug.js";
 
 /**
  * Get port from environment and store in Express.
@@ -10,7 +10,6 @@ import app from "../app.js";
 
 const port = normalizePort(process.env.PORT || "3000");
 app.set("port", port);
-const debug = debuglog("challenge-app");
 
 /**
  * Create HTTP server.
