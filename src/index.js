@@ -1,4 +1,5 @@
 import { AppRouter } from "./AppRouter.js";
+import { headerEvent } from "./events/headerEvent.js";
 import { setSessionHeader } from "./setSessionHeader.js";
 import { HeaderView } from "./views/HeaderView.js";
 
@@ -9,6 +10,7 @@ $(() => {
 	const sessionId = sessionStorage.getItem("sessionId");
 	if (sessionId) {
 		setSessionHeader(sessionId);
+		headerEvent.trigger("showLogoutButton");
 	}
 
 	// Create the app router in window.app

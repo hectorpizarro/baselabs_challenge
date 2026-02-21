@@ -25,7 +25,7 @@ const HeaderView = Backbone.View.extend({
 	 */
 	initialize: function () {
 		this.listenTo(headerEvent, "error", this.showError);
-		this.listenTo(headerEvent, "login", this.render);
+		this.listenTo(headerEvent, "showLogoutButton", this.showLogout);
 		this.listenTo(headerEvent, "logout", this.handleLogout);
 		this.render();
 	},
@@ -77,6 +77,11 @@ const HeaderView = Backbone.View.extend({
 	showError: function (event) {
 		this.$("[data-toast]").removeClass("right-[-100%]").addClass("right-12");
 		this.$("[data-toast] p").text(event.message);
+	},
+
+	showLogout: function () {
+		console.log("showLogout");
+		this.$("[data-logout]").removeClass("hidden");
 	},
 });
 

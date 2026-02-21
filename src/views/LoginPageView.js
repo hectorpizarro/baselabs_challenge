@@ -162,6 +162,7 @@ const LoginPageView = BaseView.extend({
 						sessionStorage.setItem("fullname", fullname);
 
 						setSessionHeader(sessionId);
+						headerEvent.trigger("showLogoutButton");
 
 						Backbone.history.navigate("dashboard", { trigger: true });
 					},
