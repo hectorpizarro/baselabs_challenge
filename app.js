@@ -29,13 +29,6 @@ app.get("*", (req, res) => {
 	res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// 404 handler
-app.use((request, response, next) => {
-	const error = new Error("Resource Not Found");
-	error.statusCode = 404;
-	next(error);
-});
-
 // Error Handler
 app.use((error, request, response, next) => {
 	debug("DEBUG ERROR:", error);
